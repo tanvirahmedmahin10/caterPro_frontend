@@ -10,4 +10,4 @@ Planning documents are in ../caterPro_Backend/docs. Use Next.js App Router and t
 
 Resolve Better Auth session on refresh before role redirects. Use authenticated API calls and handle denial on the server. Never trust client identity, roles or totals. Keep secrets out of NEXT_PUBLIC variables. Query the server for filters, pagination and analytics. Show loading, empty, error and unauthorized states, accessible forms and confirmation dialogs.
 
-Once initialized run project type checks, lint, tests and build after relevant changes. Verify mobile, tablet and desktop navigation, deep links, refresh, logout, role isolation, filters, failed requests and payment return states. Report unrun checks. Target at least 20 meaningful client commits.
+Preserve the existing root-level app/ and @/ alias. Run npm run typecheck, npm run lint and npm run build after relevant code changes. Run tests as they are added. Verify mobile, tablet and desktop navigation, deep links, refresh, logout, role isolation, filters, failed requests and payment return states. Report unrun checks. Target at least 20 meaningful client commits.
