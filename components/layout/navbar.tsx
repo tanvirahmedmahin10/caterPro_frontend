@@ -1,11 +1,60 @@
 "use client"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { authClient } from "@/lib/auth-client"
+import { authClient, authServerURL } from "@/lib/auth-client"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Brand, links } from "./brand"
 import { Button, buttonVariants } from "@/components/ui/button"
+
+function VerifiedUserName() {
+  const [name, setName] = useState("")
+  const [unavailable, setUnavailable] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+
+    async function verifyUser() {
+      try {
+        const { data, error } = await authClient.token({
+          fetchOptions: { signal },
+        })
+        if (error || !data?.token) throw new Error("Token unavailable")
+
+        const response = await fetch(
+          new URL("/api/v1/auth/me", authServerURL),
+          {
+            credentials: "include",
+            headers: { Authorization: `Bearer ${data.token}` },
+            cache: "no-store",
+            signal,
+          }
+        )
+        if (!response.ok) throw new Error("User verification failed")
+        const result = (await response.json()) as { data?: { name?: string } }
+        if (typeof result.data?.name !== "string")
+          throw new Error("Missing user name")
+        if (!signal.aborted) setName(result.data.name)
+      } catch {
+        if (!signal.aborted) setUnavailable(true)
+      }
+    }
+
+    void verifyUser()
+    return () => controller.abort()
+  }, [])
+
+  if (unavailable) {
+    return (
+      <span className="text-xs" role="status">
+        Couldn’t verify account
+      </span>
+    )
+  }
+
+  return <span className="hidden max-w-36 truncate sm:block">{name}</span>
+}
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -60,9 +109,7 @@ export function Navbar() {
           {!isPending &&
             (session ? (
               <>
-                <span className="hidden max-w-36 truncate sm:block">
-                  {session.user.name}
-                </span>
+                <VerifiedUserName key={session.session.id} />
                 <Button
                   type="button"
                   variant="outline"
