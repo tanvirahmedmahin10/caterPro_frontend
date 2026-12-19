@@ -2,39 +2,24 @@
 
 import { useEffect, useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import {
-  requestUsers,
-  roleLabels,
-  type DirectoryUser,
-  type UserPage,
-  type UserRole,
-} from "./user-api"
+import { CreateManagerDialog } from "./create-manager-dialog"
+import { requestUsers, type DirectoryUser, type UserPage } from "./user-api"
+import { UserDetailsDialog } from "./user-details-dialog"
 
-const dateFormat = new Intl.DateTimeFormat("en", {
-  dateStyle: "medium",
-  timeZone: "UTC",
-})
-
-export function UserDirectory() {
+export function UserDirectory({ role }: { role: "MANAGER" | "CUSTOMER" }) {
   const [query, setQuery] = useState({ search: "", page: 1 })
   const [result, setResult] = useState<UserPage | null>(null)
   const [loadError, setLoadError] = useState("")
   const [selected, setSelected] = useState<DirectoryUser | null>(null)
-  const [saving, setSaving] = useState(false)
-  const [saveError, setSaveError] = useState("")
   const [notice, setNotice] = useState("")
+  const managers = role === "MANAGER"
+  const title = managers ? "Managers" : "Customers"
 
   useEffect(() => {
     const controller = new AbortController()
     const params = new URLSearchParams({
+      role,
       search: query.search,
       page: String(query.page),
     })
@@ -45,13 +30,13 @@ export function UserDirectory() {
       (error: unknown) => {
         if (!controller.signal.aborted) {
           setLoadError(
-            error instanceof Error ? error.message : "Couldn’t load users."
+            error instanceof Error ? error.message : "Couldn’t load accounts."
           )
         }
       }
     )
     return () => controller.abort()
-  }, [query])
+  }, [query, role])
 
   function load(search: string, page: number) {
     setLoadError("")
@@ -65,47 +50,48 @@ export function UserDirectory() {
     load(String(fields.get("search") ?? "").trim(), 1)
   }
 
-  async function saveRole(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (saving || !selected) return
-    const { id, email } = selected
-    const role = new FormData(event.currentTarget).get("role")
-    setSaving(true)
-    setSaveError("")
-    setNotice("")
-    try {
-      const updated = await requestUsers<{ role: UserRole }>("/role", {
-        method: "PATCH",
-        body: JSON.stringify({ email, role }),
-      })
-      setResult(
-        (current) =>
-          current && {
-            ...current,
-            users: current.users.map((user) =>
-              user.id === id ? { ...user, role: updated.role } : user
-            ),
-          }
-      )
-      setNotice(`Role updated to ${roleLabels[updated.role]} for ${email}.`)
+  function saveUser(user: DirectoryUser, message: string) {
+    setNotice(message)
+    if (user.role !== role) {
       setSelected(null)
-    } catch (error) {
-      setSaveError(
-        error instanceof Error ? error.message : "Couldn’t update the role."
+      load(
+        query.search,
+        result?.users.length === 1 && !result.hasMore
+          ? Math.max(1, query.page - 1)
+          : query.page
       )
-    } finally {
-      setSaving(false)
+      return
     }
+    setSelected(user)
+    setResult(
+      (current) =>
+        current && {
+          ...current,
+          users: current.users.map((item) =>
+            item.id === user.id ? user : item
+          ),
+        }
+    )
   }
 
   return (
     <section aria-labelledby="users-heading" className="space-y-5">
-      <h1
-        id="users-heading"
-        className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl"
-      >
-        Users
-      </h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1
+          id="users-heading"
+          className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl"
+        >
+          {title}
+        </h1>
+        {managers && (
+          <CreateManagerDialog
+            onCreate={(email) => {
+              setNotice(`Manager account created for ${email}.`)
+              load(query.search, query.page)
+            }}
+          />
+        )}
+      </div>
       <form onSubmit={search} className="flex max-w-lg items-end gap-2">
         <label className="grid min-w-0 flex-1 gap-2 text-sm font-medium">
           Search by name or email
@@ -134,12 +120,14 @@ export function UserDirectory() {
         </div>
       ) : !result ? (
         <p role="status" className="text-sm text-muted-foreground">
-          Loading users…
+          Loading {title.toLowerCase()}…
         </p>
       ) : (
         <>
           {result.users.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No matching users.</p>
+            <p className="text-sm text-muted-foreground">
+              No matching {title.toLowerCase()}.
+            </p>
           ) : (
             <ul className="divide-y border-y">
               {result.users.map((user) => (
@@ -148,24 +136,20 @@ export function UserDirectory() {
                   className="flex flex-wrap items-center gap-x-5 gap-y-2 py-3 sm:flex-nowrap"
                 >
                   <div className="min-w-0 flex-1 basis-full sm:basis-auto">
-                    <p className="font-medium wrap-break-word">
-                      {user.name}
-                      {user.isSelf && " (you)"}
-                    </p>
+                    <p className="font-medium wrap-break-word">{user.name}</p>
                     <p className="text-sm wrap-break-word text-muted-foreground">
                       {user.email}
                     </p>
                   </div>
-                  <span className="mr-auto text-sm text-muted-foreground sm:mr-0">
-                    {roleLabels[user.role]}
-                  </span>
+                  {managers && (
+                    <span className="mr-auto text-sm text-muted-foreground sm:mr-0">
+                      {user.active ? "Active" : "Inactive"}
+                    </span>
+                  )}
                   <Button
                     variant="outline"
                     aria-label={`View ${user.name}`}
-                    onClick={() => {
-                      setSaveError("")
-                      setSelected(user)
-                    }}
+                    onClick={() => setSelected(user)}
                   >
                     View details
                   </Button>
@@ -174,7 +158,10 @@ export function UserDirectory() {
             </ul>
           )}
           {(query.page > 1 || result.hasMore) && (
-            <div className="flex items-center gap-3" aria-label="User pages">
+            <nav
+              className="flex items-center gap-3"
+              aria-label={`${title} pages`}
+            >
               <Button
                 variant="outline"
                 disabled={query.page === 1}
@@ -192,79 +179,18 @@ export function UserDirectory() {
               >
                 Next
               </Button>
-            </div>
+            </nav>
           )}
         </>
       )}
-      <Dialog
-        open={selected !== null}
-        onOpenChange={(open) => {
-          if (!open && !saving) setSelected(null)
-        }}
-      >
-        {selected && (
-          <DialogContent
-            showCloseButton={!saving}
-            className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
-          >
-            <DialogHeader>
-              <DialogTitle className="wrap-break-word">
-                {selected.name}
-              </DialogTitle>
-              <DialogDescription className="wrap-break-word">
-                {selected.email}
-              </DialogDescription>
-            </DialogHeader>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-              <dt className="text-muted-foreground">Role</dt>
-              <dd>{roleLabels[selected.role]}</dd>
-              <dt className="text-muted-foreground">Phone</dt>
-              <dd>{selected.phoneNumber ?? "Unavailable"}</dd>
-              <dt className="text-muted-foreground">Joined</dt>
-              <dd>{dateFormat.format(new Date(selected.createdAt))}</dd>
-              <dt className="text-muted-foreground">Status</dt>
-              <dd>{selected.active ? "Active" : "Inactive"}</dd>
-            </dl>
-            {!selected.isSelf && (
-              <form onSubmit={saveRole} className="space-y-3 border-t pt-4">
-                <label className="grid gap-2 font-medium">
-                  New role
-                  <select
-                    name="role"
-                    defaultValue=""
-                    required
-                    className="h-9 rounded-md border border-input bg-background px-3 focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <option value="" disabled>
-                      Select a role
-                    </option>
-                    <option
-                      value="MANAGER"
-                      disabled={selected.role === "MANAGER"}
-                    >
-                      Manager
-                    </option>
-                    <option value="ADMIN" disabled={selected.role === "ADMIN"}>
-                      Admin
-                    </option>
-                    <option value="CUSTOMER" disabled={selected.role === "CUSTOMER"}>
-                      Customer
-                    </option>
-                  </select>
-                </label>
-                {saveError && (
-                  <p role="alert" className="text-destructive">
-                    {saveError}
-                  </p>
-                )}
-                <Button type="submit" disabled={saving}>
-                  {saving ? "Saving…" : "Save role"}
-                </Button>
-              </form>
-            )}
-          </DialogContent>
-        )}
-      </Dialog>
+      {selected && (
+        <UserDetailsDialog
+          key={selected.id}
+          user={selected}
+          onSave={saveUser}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </section>
   )
 }

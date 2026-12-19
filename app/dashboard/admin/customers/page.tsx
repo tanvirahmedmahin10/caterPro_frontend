@@ -1,12 +1,12 @@
 import { DashboardPage } from "@/features/dashboard/dashboard-page"
 import { UserDirectory } from "@/features/user-roles/user-directory"
 
-export const metadata = { title: "Users | CaterPro" }
+export const metadata = { title: "Customers | CaterPro" }
 
-export default function UsersPage() {
+export default function CustomersPage() {
   return (
     <DashboardPage role="ADMIN">
-      <UserDirectory />
+      <UserDirectory role="CUSTOMER" />
     </DashboardPage>
   )
 }

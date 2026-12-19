@@ -30,11 +30,12 @@ For local development, open both services on `localhost`, with the backend URL s
 4. Repeat login, refresh, and cross-role URL checks using a development admin and manager. For the first admin, use the backend `bootstrap:admin` command.
 5. Check a phone-sized viewport for the navigation drawer and a tablet or desktop viewport for the sidebar. Use the keyboard to open the drawer and dismiss it with Escape. Log out and revisit the dashboard URL to confirm it redirects to `/login`.
 
-## View users and assign roles
+## Manage managers and customers
 
-1. Sign in as an admin and select **Users**. Confirm existing customers, managers, and admins appear with their roles. Search for a test account by name or email and open **View details**.
-2. Select **Manager** and save. Change the same test account to **Admin**, then to **Customer**. Refresh that user's dashboard after each change to confirm they reach the dashboard for the assigned role.
-3. Open your own account's details and confirm that it has no role controls. A customer or manager visiting `/dashboard/admin/customers` directly should be redirected to their own dashboard.
+1. Sign in as an admin and open **Managers**. Create a manager using a fresh test email, then open **View details** and check their contact information and active status. Sign in as that manager in a separate browser profile.
+2. From the admin window, deactivate the manager and confirm. Their existing session should be redirected to login after a refresh, and a new sign-in should be blocked. Reactivate the account and check that a new sign-in opens `/dashboard/manager`.
+3. Open **Customers**, find a test account by name or email, and open **View details**. Promote it to Manager and verify it moves to the Managers directory. Promote a separate test customer to Admin and verify it reaches the admin dashboard.
+4. As a customer or manager, visit either admin URL directly and confirm it redirects to the account's own dashboard.
 
 ## Incremental Development and Code Review
 

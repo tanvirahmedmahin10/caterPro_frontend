@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, LogOut, Menu, Users } from "lucide-react"
+import { LayoutDashboard, LogOut, Menu, UserCheck, Users } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
@@ -26,11 +26,10 @@ export function DashboardNav({
   const pathname = usePathname()
   const links = [{ href, label: "Overview", Icon: LayoutDashboard }]
   if (showUserRoles) {
-    links.push({
-      href: "/dashboard/admin/customers",
-      label: "Users",
-      Icon: Users,
-    })
+    links.push(
+      { href: "/dashboard/admin/managers", label: "Managers", Icon: UserCheck },
+      { href: "/dashboard/admin/customers", label: "Customers", Icon: Users }
+    )
   }
   return (
     <nav aria-label="Dashboard" className="space-y-1">
