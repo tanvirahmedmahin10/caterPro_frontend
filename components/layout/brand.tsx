@@ -1,7 +1,7 @@
-export function Brand() {
+export function Brand({ href = "#home" }: { href?: string }) {
   return (
     <a
-      href="#home"
+      href={href}
       className="inline-flex items-center gap-2 font-serif text-[1.35rem] font-bold tracking-tight"
       aria-label="CaterPro home"
     >

@@ -20,6 +20,16 @@ To use the components in your app, import them as follows:
 import { Button } from "@/components/ui/button";
 ```
 
+## Role dashboards
+
+For local development, open both services on `localhost`, with the backend URL set by `NEXT_PUBLIC_API_URL` and the frontend origin listed as the backend's `CLIENT_ORIGIN`. The frontend server must receive the Better Auth session cookie. Deploy both services behind the same public hostname or configure Better Auth session sharing for the deployment's trusted subdomains.
+
+1. In a private browser window, open `/dashboard/admin`. Confirm it redirects to `/login`.
+2. Register a customer, then log out and sign in. Confirm login ends at `/dashboard/customer` and the welcome shows the signed-in name. Refresh and confirm the session persists.
+3. While signed in as the customer, open `/dashboard/admin` and `/dashboard/manager` directly. Each should redirect to `/dashboard/customer`.
+4. Repeat login, refresh, and cross-role URL checks using a development admin and manager. For the first admin, use the backend `bootstrap:admin` command. To exercise the manager page before manager management is available, use a prepared test manager account. A deactivated test account should see the access-denied page.
+5. Check a phone-sized viewport for the navigation drawer and a tablet or desktop viewport for the sidebar. Use the keyboard to open the drawer and dismiss it with Escape. Log out and revisit the dashboard URL to confirm it redirects to `/login`.
+
 ## Incremental Development and Code Review
 
 - Implement only one small, clearly defined task at a time.

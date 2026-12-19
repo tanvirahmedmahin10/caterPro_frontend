@@ -99,6 +99,15 @@ export function Navbar() {
               {label}
             </a>
           ))}
+          {session && (
+            <Link
+              href="/dashboard"
+              prefetch={false}
+              onClick={() => setOpen(false)}
+            >
+              Dashboard
+            </Link>
+          )}
           {!session && !isPending && (
             <Link href="/login" className="text-sm font-medium sm:hidden">
               Log in

@@ -67,6 +67,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               phoneNumber,
             })
           : await authClient.signIn.email({ email, password })
+
       if (result?.error) {
         setError(
           registering
@@ -100,7 +101,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           return
         }
       }
-      router.replace("/")
+      router.replace(registering ? "/" : "/dashboard")
     } catch {
       setError("Couldn’t connect. Please try again.")
     } finally {
