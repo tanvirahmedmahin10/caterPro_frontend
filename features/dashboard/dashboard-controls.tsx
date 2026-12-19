@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { LayoutDashboard, LogOut, Menu } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { LayoutDashboard, LogOut, Menu, Users } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
@@ -15,31 +16,53 @@ import { cn } from "@/lib/utils"
 
 export function DashboardNav({
   href,
+  showUserRoles,
   onNavigate,
 }: {
   href: string
+  showUserRoles: boolean
   onNavigate?: () => void
 }) {
+  const pathname = usePathname()
+  const links = [{ href, label: "Overview", Icon: LayoutDashboard }]
+  if (showUserRoles) {
+    links.push({
+      href: "/dashboard/admin/customers",
+      label: "Users",
+      Icon: Users,
+    })
+  }
   return (
-    <nav aria-label="Dashboard">
-      <Link
-        href={href}
-        prefetch={false}
-        aria-current="page"
-        onClick={onNavigate}
-        className={cn(
-          buttonVariants({ variant: "ghost", size: "lg" }),
-          "w-full justify-start gap-3 bg-emerald-50 text-[#056047] hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-200"
-        )}
-      >
-        <LayoutDashboard aria-hidden="true" />
-        Overview
-      </Link>
+    <nav aria-label="Dashboard" className="space-y-1">
+      {links.map(({ href, label, Icon }) => (
+        <Link
+          key={href}
+          href={href}
+          prefetch={false}
+          aria-current={pathname === href ? "page" : undefined}
+          onClick={onNavigate}
+          className={cn(
+            buttonVariants({ variant: "ghost", size: "lg" }),
+            "w-full justify-start gap-3",
+            pathname === href &&
+              "bg-emerald-50 text-[#056047] hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-200"
+          )}
+        >
+          <Icon aria-hidden="true" />
+          {label}
+        </Link>
+      ))}
     </nav>
   )
 }
 
-export function DashboardMenu({ href }: { href: string }) {
+export function DashboardMenu({
+  href,
+  showUserRoles,
+}: {
+  href: string
+  showUserRoles: boolean
+}) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -54,7 +77,11 @@ export function DashboardMenu({ href }: { href: string }) {
       </DialogTrigger>
       <DialogContent className="inset-y-0 left-0 h-dvh w-72 max-w-[calc(100%-3rem)] translate-x-0 translate-y-0 content-start gap-6 rounded-none bg-sidebar p-5 text-sidebar-foreground motion-reduce:animate-none sm:max-w-72">
         <DialogTitle>Dashboard navigation</DialogTitle>
-        <DashboardNav href={href} onNavigate={() => setOpen(false)} />
+        <DashboardNav
+          href={href}
+          showUserRoles={showUserRoles}
+          onNavigate={() => setOpen(false)}
+        />
       </DialogContent>
     </Dialog>
   )

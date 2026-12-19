@@ -19,7 +19,13 @@ const dashboardTitles: Record<DashboardRole, string> = {
   CUSTOMER: "Customer dashboard",
 }
 
-export async function DashboardPage({ role }: { role?: DashboardRole }) {
+export async function DashboardPage({
+  role,
+  children,
+}: {
+  role?: DashboardRole
+  children?: React.ReactNode
+}) {
   const session = await verifyDashboardSession()
   if (session.status === "anonymous") redirect("/login")
 
@@ -50,6 +56,7 @@ export async function DashboardPage({ role }: { role?: DashboardRole }) {
 
   const href = dashboardPaths[session.role]
   if (session.role !== role) redirect(href)
+  const showUserRoles = session.role === "ADMIN"
 
   return (
     <div className="min-h-svh bg-background md:grid md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[16rem_minmax(0,1fr)]">
@@ -58,13 +65,13 @@ export async function DashboardPage({ role }: { role?: DashboardRole }) {
           <Brand href="/" />
         </div>
         <div className="px-4 py-5">
-          <DashboardNav href={href} />
+          <DashboardNav href={href} showUserRoles={showUserRoles} />
         </div>
       </aside>
       <div className="min-w-0">
         <header className="flex min-h-16 items-center justify-between gap-3 border-b px-4 py-2 sm:px-6 lg:px-10">
           <div className="flex min-w-0 items-center gap-3">
-            <DashboardMenu href={href} />
+            <DashboardMenu href={href} showUserRoles={showUserRoles} />
             <p className="text-sm font-semibold">
               {dashboardTitles[session.role]}
             </p>
@@ -72,9 +79,11 @@ export async function DashboardPage({ role }: { role?: DashboardRole }) {
           <DashboardSignOut />
         </header>
         <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
-          <h1 className="border-b pb-6 font-serif text-4xl font-semibold tracking-tight wrap-break-word sm:text-5xl">
-            Welcome, {session.name}
-          </h1>
+          {children ?? (
+            <h1 className="border-b pb-6 font-serif text-4xl font-semibold tracking-tight wrap-break-word sm:text-5xl">
+              Welcome, {session.name}
+            </h1>
+          )}
         </main>
       </div>
     </div>
