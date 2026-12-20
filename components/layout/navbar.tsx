@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { authClient, authServerURL } from "@/lib/auth-client"
 import { Menu, X } from "lucide-react"
+import toast from "react-hot-toast"
 import { cn } from "@/lib/utils"
 import { Brand, links } from "./brand"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -60,16 +61,15 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const { data: session, isPending } = authClient.useSession()
   const [signingOut, setSigningOut] = useState(false)
-  const [signOutError, setSignOutError] = useState(false)
 
   async function signOut() {
     setSigningOut(true)
-    setSignOutError(false)
     try {
       const { error } = await authClient.signOut()
-      if (error) setSignOutError(true)
+      if (error) throw new Error("Sign-out failed")
+      toast.success("Logged out.")
     } catch {
-      setSignOutError(true)
+      toast.error("Couldn’t log out. Try again.")
     } finally {
       setSigningOut(false)
     }
@@ -155,11 +155,6 @@ export function Navbar() {
           </button>
         </div>
       </div>
-      {signOutError && (
-        <p role="alert" className="frame pb-3 text-sm text-destructive">
-          Couldn’t log out. Please try again.
-        </p>
-      )}
     </header>
   )
 }

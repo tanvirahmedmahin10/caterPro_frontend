@@ -2,8 +2,16 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { LayoutDashboard, LogOut, Menu, UserCheck, Users } from "lucide-react"
+import { usePathname, useRouter } from "next/navigation"
+import toast from "react-hot-toast"
+import {
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Tags,
+  UserCheck,
+  Users,
+} from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
@@ -28,7 +36,8 @@ export function DashboardNav({
   if (showUserRoles) {
     links.push(
       { href: "/dashboard/admin/managers", label: "Managers", Icon: UserCheck },
-      { href: "/dashboard/admin/customers", label: "Customers", Icon: Users }
+      { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
+      { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags }
     )
   }
   return (
@@ -87,45 +96,33 @@ export function DashboardMenu({
 }
 
 export function DashboardSignOut() {
+  const router = useRouter()
   const [pending, setPending] = useState(false)
-  const [failed, setFailed] = useState(false)
 
   async function signOut() {
     setPending(true)
-    setFailed(false)
     try {
       const { error } = await authClient.signOut()
-      if (!error) {
-        window.location.replace("/login")
-        return
-      }
+      if (error) throw new Error("Sign-out failed")
+      toast.success("Logged out.")
+      router.replace("/login")
+      router.refresh()
     } catch {
-      // Keep the current page available so the user can retry.
+      toast.error("Couldn’t log out. Try again.")
+      setPending(false)
     }
-    setFailed(true)
-    setPending(false)
   }
 
   return (
-    <div className="relative">
-      <Button
-        type="button"
-        variant="outline"
-        size="lg"
-        disabled={pending}
-        onClick={signOut}
-      >
-        <LogOut aria-hidden="true" />
-        {pending ? "Logging out…" : "Log out"}
-      </Button>
-      {failed && (
-        <p
-          role="alert"
-          className="absolute top-full right-0 z-10 mt-2 w-max max-w-48 rounded-lg border bg-popover p-2 text-xs text-destructive shadow-sm"
-        >
-          Couldn’t log out. Try again.
-        </p>
-      )}
-    </div>
+    <Button
+      type="button"
+      variant="outline"
+      size="lg"
+      disabled={pending}
+      onClick={signOut}
+    >
+      <LogOut aria-hidden="true" />
+      {pending ? "Logging out…" : "Log out"}
+    </Button>
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState, type FormEvent } from "react"
+import toast from "react-hot-toast"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { CreateManagerDialog } from "./create-manager-dialog"
@@ -12,7 +13,6 @@ export function UserDirectory({ role }: { role: "MANAGER" | "CUSTOMER" }) {
   const [result, setResult] = useState<UserPage | null>(null)
   const [loadError, setLoadError] = useState("")
   const [selected, setSelected] = useState<DirectoryUser | null>(null)
-  const [notice, setNotice] = useState("")
   const managers = role === "MANAGER"
   const title = managers ? "Managers" : "Customers"
 
@@ -51,7 +51,7 @@ export function UserDirectory({ role }: { role: "MANAGER" | "CUSTOMER" }) {
   }
 
   function saveUser(user: DirectoryUser, message: string) {
-    setNotice(message)
+    toast.success(message)
     if (user.role !== role) {
       setSelected(null)
       load(
@@ -86,7 +86,7 @@ export function UserDirectory({ role }: { role: "MANAGER" | "CUSTOMER" }) {
         {managers && (
           <CreateManagerDialog
             onCreate={(email) => {
-              setNotice(`Manager account created for ${email}.`)
+              toast.success(`Manager account created for ${email}.`)
               load(query.search, query.page)
             }}
           />
@@ -101,11 +101,6 @@ export function UserDirectory({ role }: { role: "MANAGER" | "CUSTOMER" }) {
           Search
         </Button>
       </form>
-      {notice && (
-        <p role="status" className="text-sm wrap-break-word">
-          {notice}
-        </p>
-      )}
       {loadError ? (
         <div className="space-y-2">
           <p role="alert" className="text-sm text-destructive">

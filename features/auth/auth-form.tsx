@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import toast from "react-hot-toast"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { authClient, authServerURL } from "@/lib/auth-client"
@@ -24,6 +25,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [pending, setPending] = useState(false)
   const [accountCreated, setAccountCreated] = useState(false)
 
+  function reportError(message: string) {
+    setError(message)
+    toast.error(message)
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending) return
@@ -39,11 +45,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       (!["image/jpeg", "image/png"].includes(image.type) ||
         image.size > 5 * 1024 * 1024)
     ) {
-      setError("Choose a JPEG or PNG photo up to 5 MB.")
+      reportError("Choose a JPEG or PNG photo up to 5 MB.")
       return
     }
     if (registering && !accountCreated && !name) {
-      setError("Enter your name to continue.")
+      reportError("Enter your name to continue.")
       return
     }
     if (
@@ -51,7 +57,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       !accountCreated &&
       !/^\+?\d{7,15}$/.test(phoneNumber.replace(/[ ().-]/g, ""))
     ) {
-      setError("Enter a valid phone number.")
+      reportError("Enter a valid phone number.")
       return
     }
     setError("")
@@ -69,13 +75,16 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           : await authClient.signIn.email({ email, password })
 
       if (result?.error) {
-        setError(
+        reportError(
           registering
             ? "Couldn’t create your account. Check your details or log in if you already have an account."
             : "Couldn’t log in. Check your email and password and try again."
         )
         return
       }
+      if (!accountCreated)
+        toast.success(registering ? "Account created." : "Logged in.")
+
       if (registering && image) {
         setAccountCreated(true)
         try {
@@ -89,21 +98,22 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             }
           )
           if (!upload.ok) {
-            setError(
+            reportError(
               `Your account is ready. ${photoUploadErrors[upload.status] ?? "The photo couldn’t be uploaded. Try again or continue without it."}`
             )
             return
           }
         } catch {
-          setError(
+          reportError(
             "Your account is ready. The upload server couldn’t be reached. Try again or continue without a photo."
           )
           return
         }
+        if (accountCreated) toast.success("Profile photo uploaded.")
       }
       router.replace(registering ? "/" : "/dashboard")
     } catch {
-      setError("Couldn’t connect. Please try again.")
+      reportError("Couldn’t connect. Please try again.")
     } finally {
       setPending(false)
     }

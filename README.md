@@ -37,6 +37,14 @@ For local development, open both services on `localhost`, with the backend URL s
 3. Open **Customers**, find a test account by name or email, and open **View details**. Promote it to Manager and verify it moves to the Managers directory. Promote a separate test customer to Admin and verify it reaches the admin dashboard.
 4. As a customer or manager, visit either admin URL directly and confirm it redirects to the account's own dashboard.
 
+## Manage categories
+
+1. Run both apps and sign in as an admin. Open **Categories** from the dashboard sidebar. The table shows active and inactive categories, with pagination when needed.
+2. Select **Create category**. Enter a unique name, a description, and an HTTP(S) image URL. Save and confirm the row and success toast appear. Try the same name with different capitalization and confirm an error appears.
+3. Open **Edit** and update the description or image. Change **Active** in the form, then use the status action in the table to change it back. An inactive category remains in the admin table and disappears from the public Category API.
+4. Select **Delete**, cancel once, and confirm the row stays. Confirm deletion and check that the row disappears. If the API rejects a deletion, the dialog stays open and shows the error.
+5. On a phone-sized viewport, use the sidebar drawer and scroll the table horizontally to reach its actions. Verify a customer or manager visiting `/dashboard/admin/categories` goes to their own dashboard.
+
 ## Incremental Development and Code Review
 
 - Implement only one small, clearly defined task at a time.

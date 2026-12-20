@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import toast from "react-hot-toast"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -50,9 +51,10 @@ export function UserDetailsDialog({
         `Role updated to ${roleLabels[updated.role]} for ${user.email}.`
       )
     } catch (error) {
-      setError(
+      const message =
         error instanceof Error ? error.message : "Couldn’t update the role."
-      )
+      setError(message)
+      toast.error(message)
     } finally {
       setSaving(false)
     }
@@ -76,11 +78,12 @@ export function UserDetailsDialog({
         updated.active ? "Manager activated." : "Manager deactivated."
       )
     } catch (error) {
-      setError(
+      const message =
         error instanceof Error
           ? error.message
           : "Couldn’t update the account status."
-      )
+      setError(message)
+      toast.error(message)
     } finally {
       setSaving(false)
     }

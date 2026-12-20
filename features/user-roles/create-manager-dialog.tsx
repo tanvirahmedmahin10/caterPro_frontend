@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import toast from "react-hot-toast"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -36,11 +37,12 @@ export function CreateManagerDialog({
       setOpen(false)
       onCreate(email)
     } catch (error) {
-      setError(
+      const message =
         error instanceof Error
           ? error.message
           : "Couldn’t create the manager account."
-      )
+      setError(message)
+      toast.error(message)
     } finally {
       setSaving(false)
     }

@@ -1,4 +1,4 @@
-import { authClient, authServerURL } from "@/lib/auth-client"
+import { requestAuthenticatedData } from "@/lib/authenticated-api"
 
 export const roleLabels = {
   ADMIN: "Admin",
@@ -20,29 +20,9 @@ export type DirectoryUser = {
 
 export type UserPage = { users: DirectoryUser[]; hasMore: boolean }
 
-export async function requestUsers<T>(
+export function requestUsers<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const { data } = await authClient.token({
-    fetchOptions: { signal: options.signal ?? undefined },
-  })
-  if (!data?.token)
-    throw new Error("Couldn’t verify your session. Log in again and retry.")
-
-  const headers = new Headers({ Authorization: `Bearer ${data.token}` })
-  if (options.body) headers.set("Content-Type", "application/json")
-  const response = await fetch(new URL(`/api/v1/users${path}`, authServerURL), {
-    ...options,
-    headers,
-    credentials: "include",
-    cache: "no-store",
-  })
-  const result: { message?: string; data?: T } = await response.json()
-  if (!response.ok || result.data === undefined) {
-    throw new Error(
-      result.message ?? "Couldn’t complete the request. Try again."
-    )
-  }
-  return result.data
+  return requestAuthenticatedData<T>(`/api/v1/users${path}`, options)
 }
