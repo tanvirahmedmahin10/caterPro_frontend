@@ -56,7 +56,6 @@ export async function DashboardPage({
 
   const href = dashboardPaths[session.role]
   if (session.role !== role) redirect(href)
-  const showUserRoles = session.role === "ADMIN"
 
   return (
     <div className="min-h-svh bg-background md:grid md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[16rem_minmax(0,1fr)]">
@@ -65,13 +64,13 @@ export async function DashboardPage({
           <Brand href="/" />
         </div>
         <div className="px-4 py-5">
-          <DashboardNav href={href} showUserRoles={showUserRoles} />
+          <DashboardNav href={href} role={session.role} />
         </div>
       </aside>
       <div className="min-w-0">
         <header className="flex min-h-16 items-center justify-between gap-3 border-b px-4 py-2 sm:px-6 lg:px-10">
           <div className="flex min-w-0 items-center gap-3">
-            <DashboardMenu href={href} showUserRoles={showUserRoles} />
+            <DashboardMenu href={href} role={session.role} />
             <p className="text-sm font-semibold">
               {dashboardTitles[session.role]}
             </p>

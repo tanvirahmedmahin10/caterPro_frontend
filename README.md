@@ -45,6 +45,14 @@ For local development, open both services on `localhost`, with the backend URL s
 4. Select **Delete**, cancel once, and confirm the row stays. Confirm deletion and check that the row disappears. If the API rejects a deletion, the dialog stays open and shows the error.
 5. On a phone-sized viewport, use the sidebar drawer and scroll the table horizontally to reach its actions. Verify a customer or manager visiting `/dashboard/admin/categories` goes to their own dashboard.
 
+## Manage your catering packages
+
+1. Create an active category through the admin dashboard. Sign in as a manager and open **Packages** from the dashboard sidebar.
+2. Create a package with the active category, an image URL, a BDT price, a minimum guest count, and at least one menu item. Open **View** and check all saved details.
+3. Open **Edit**. Update a menu item, add another, and remove an existing item. Save and reopen the details to confirm the menu and package fields persisted.
+4. Use **Pause** and **Enable** in the table to change availability. Open **Delete**, cancel once, then confirm deletion and check that the list refreshes.
+5. Sign in as a different manager and confirm their list contains only their packages. A customer or admin visiting `/dashboard/manager/packages` should go to their own dashboard. On a phone-sized viewport, use the dashboard drawer and scroll the table to reach its actions.
+
 ## Incremental Development and Code Review
 
 - Implement only one small, clearly defined task at a time.

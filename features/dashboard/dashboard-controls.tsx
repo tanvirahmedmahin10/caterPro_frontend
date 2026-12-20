@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  PackageOpen,
   Tags,
   UserCheck,
   Users,
@@ -20,25 +21,33 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { authClient } from "@/lib/auth-client"
+import type { DashboardRole } from "@/lib/dashboard-auth"
 import { cn } from "@/lib/utils"
 
 export function DashboardNav({
   href,
-  showUserRoles,
+  role,
   onNavigate,
 }: {
   href: string
-  showUserRoles: boolean
+  role: DashboardRole
   onNavigate?: () => void
 }) {
   const pathname = usePathname()
   const links = [{ href, label: "Overview", Icon: LayoutDashboard }]
-  if (showUserRoles) {
+  if (role === "ADMIN") {
     links.push(
       { href: "/dashboard/admin/managers", label: "Managers", Icon: UserCheck },
       { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
       { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags }
     )
+  }
+  if (role === "MANAGER") {
+    links.push({
+      href: "/dashboard/manager/packages",
+      label: "Packages",
+      Icon: PackageOpen,
+    })
   }
   return (
     <nav aria-label="Dashboard" className="space-y-1">
@@ -66,10 +75,10 @@ export function DashboardNav({
 
 export function DashboardMenu({
   href,
-  showUserRoles,
+  role,
 }: {
   href: string
-  showUserRoles: boolean
+  role: DashboardRole
 }) {
   const [open, setOpen] = useState(false)
 
@@ -87,7 +96,7 @@ export function DashboardMenu({
         <DialogTitle>Dashboard navigation</DialogTitle>
         <DashboardNav
           href={href}
-          showUserRoles={showUserRoles}
+          role={role}
           onNavigate={() => setOpen(false)}
         />
       </DialogContent>

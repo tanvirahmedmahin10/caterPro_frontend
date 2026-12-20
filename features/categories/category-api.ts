@@ -22,6 +22,13 @@ export type CategoryPage = {
 const categoryPath = "/api/v1/categories"
 
 export const categoryApi = {
+  listActive(page: number, signal: AbortSignal) {
+    return requestAuthenticatedData<CategoryPage>(
+      `${categoryPath}?page=${page}&limit=100`,
+      { signal }
+    )
+  },
+
   list(page: number, signal: AbortSignal) {
     return requestAuthenticatedData<CategoryPage>(
       `${categoryPath}?includeInactive=true&page=${page}`,
