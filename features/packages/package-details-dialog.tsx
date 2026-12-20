@@ -20,10 +20,12 @@ import { formatPackagePrice } from "./package-price"
 export function PackageDetailsDialog({
   item,
   categories,
+  showModerationDetails,
   onClose,
 }: {
   item: ManagedPackage
   categories: PackageCategory[] | null
+  showModerationDetails: boolean
   onClose: () => void
 }) {
   const [details, setDetails] = useState<ManagedPackage | null>(null)
@@ -112,6 +114,14 @@ export function PackageDetailsDialog({
               <dd>{details.isAvailable ? "Available" : "Unavailable"}</dd>
               <dt className="text-muted-foreground">Visibility</dt>
               <dd>{details.isVisible ? "Visible" : "Hidden"}</dd>
+              {showModerationDetails && (
+                <>
+                  <dt className="text-muted-foreground">Manager ID</dt>
+                  <dd className="wrap-anywhere">{details.managerId}</dd>
+                  <dt className="text-muted-foreground">Featured</dt>
+                  <dd>{details.isFeatured ? "Yes" : "No"}</dd>
+                </>
+              )}
             </dl>
             <section className="space-y-2 border-t pt-3">
               <h3 className="font-medium">Menu items</h3>

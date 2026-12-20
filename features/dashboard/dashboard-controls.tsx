@@ -39,7 +39,12 @@ export function DashboardNav({
     links.push(
       { href: "/dashboard/admin/managers", label: "Managers", Icon: UserCheck },
       { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
-      { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags }
+      { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags },
+      {
+        href: "/dashboard/admin/packages",
+        label: "Packages",
+        Icon: PackageOpen,
+      }
     )
   }
   if (role === "MANAGER") {

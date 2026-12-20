@@ -18,7 +18,7 @@ import type {
   ManagedPackage,
   MenuItem,
   PackageCategory,
-  PackageInput,
+  PackageFields,
 } from "./package-api"
 import { packagePriceInput, parsePackagePrice } from "./package-price"
 
@@ -36,6 +36,7 @@ function isImageUrl(value: string) {
 
 export function PackageFormDialog({
   item,
+  canChangeAvailability,
   categories,
   categoryError,
   pending,
@@ -46,13 +47,14 @@ export function PackageFormDialog({
   onError,
 }: {
   item?: ManagedPackage
+  canChangeAvailability: boolean
   categories: PackageCategory[] | null
   categoryError: string
   pending: boolean
   error: string
   onRetryCategories: () => void
   onClose: () => void
-  onSave: (input: PackageInput) => void
+  onSave: (input: PackageFields, isAvailable: boolean) => void
   onError: (message: string) => void
 }) {
   const [rows, setRows] = useState(() =>
@@ -111,17 +113,19 @@ export function PackageFormDialog({
       menuItems.push({ name, description, category, ...(image && { image }) })
     }
 
-    onSave({
-      name,
-      description,
-      categoryId,
-      image,
-      pricePerPerson,
-      minimumGuestCount,
-      menuItems,
-      additionalInformation: text("additionalInformation"),
-      isAvailable: fields.has("isAvailable"),
-    })
+    onSave(
+      {
+        name,
+        description,
+        categoryId,
+        image,
+        pricePerPerson,
+        minimumGuestCount,
+        menuItems,
+        additionalInformation: text("additionalInformation"),
+      },
+      fields.has("isAvailable")
+    )
   }
 
   return (
@@ -254,13 +258,15 @@ export function PackageFormDialog({
                 rows={2}
               />
             </label>
-            <label className="flex w-fit items-center gap-3 font-medium sm:col-span-2">
-              <Switch
-                name="isAvailable"
-                defaultChecked={item?.isAvailable ?? true}
-              />{" "}
-              Available for booking
-            </label>
+            {canChangeAvailability && (
+              <label className="flex w-fit items-center gap-3 font-medium sm:col-span-2">
+                <Switch
+                  name="isAvailable"
+                  defaultChecked={item?.isAvailable ?? true}
+                />{" "}
+                Available for booking
+              </label>
+            )}
           </fieldset>
           <fieldset
             disabled={pending}
