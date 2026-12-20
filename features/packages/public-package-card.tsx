@@ -8,10 +8,13 @@ import type { PublicPackage } from "./public-package-api"
 export function PublicPackageCard({
   item,
   category,
+  headingLevel = 2,
 }: {
   item: PublicPackage
   category: string
+  headingLevel?: 2 | 3
 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2"
   return (
     <article className="group flex min-w-0 flex-col">
       <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-muted">
@@ -27,9 +30,9 @@ export function PublicPackageCard({
       <p className="mt-4 text-sm font-medium text-[var(--accent-ink)]">
         {category}
       </p>
-      <h2 className="display mt-1 text-2xl leading-tight wrap-anywhere">
+      <Heading className="display mt-1 text-2xl leading-tight wrap-anywhere">
         {item.name}
-      </h2>
+      </Heading>
       <p className="mt-2 mb-5 line-clamp-2 text-sm leading-6 wrap-anywhere text-[var(--muted-ink)]">
         {item.description}
       </p>

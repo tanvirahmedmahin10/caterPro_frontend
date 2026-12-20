@@ -39,18 +39,6 @@
 :is(#home, .public-catalog) footer a:hover {
   text-decoration: underline;
 }
-#home .popup {
-  margin: auto;
-  width: min(92%, 440px);
-  padding: 2rem;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 1.2rem;
-  line-height: 1.65;
-}
-#home .popup::backdrop {
-  background: #041c15a6;
-}
 @media (max-width: 960px) {
   :is(#home, .public-catalog) .frame {
     width: 90%;
