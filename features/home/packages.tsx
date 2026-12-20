@@ -1,6 +1,7 @@
 "use client"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import Image from "next/image"
+import Link from "next/link"
 import { useRef, useState } from "react"
 import { ArrowRight, ArrowUpRight, Users, X } from "lucide-react"
 
@@ -29,81 +30,27 @@ const packages = [
     min: 30,
     menu: "Charcoal chicken, beef kebabs, roasted potatoes, garlic naan and mint chutney.",
   },
-  {
-    title: "Evening Reception",
-    category: "Wedding",
-    image: "dinner",
-    price: 1250,
-    min: 80,
-    menu: "Vegetable samosas, kacchi biryani, chicken tikka, cucumber raita and mishti doi.",
-  },
-  {
-    title: "Fresh Table Buffet",
-    category: "Corporate",
-    image: "greens",
-    price: 650,
-    min: 15,
-    menu: "Avocado salad, seasonal greens, hummus, vegetable wraps and fresh lemonade.",
-  },
-  {
-    title: "Coastal Dinner",
-    category: "Private party",
-    image: "pasta",
-    price: 1050,
-    min: 10,
-    menu: "Garlic bread, prawn linguine, tomato salad and lemon tart.",
-  },
 ]
-const categories = ["All", ...new Set(packages.map((item) => item.category))]
 
 export function Packages() {
-  const [expanded, setExpanded] = useState(false)
-  const [category, setCategory] = useState("All")
   const [selected, setSelected] = useState(packages[0])
   const dialog = useRef<HTMLDialogElement>(null)
-  const visible = expanded
-    ? packages.filter(
-        (item) => category === "All" || item.category === category
-      )
-    : packages.slice(0, 3)
   return (
     <section className="frame py-12 md:py-16" id="services">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="section-title">
-          {expanded ? "All packages" : "Featured catering packages"}
-        </h2>
-        <Button
-          variant="link"
-          className="px-0 text-[var(--accent-ink)]"
-          onClick={() => {
-            setExpanded(!expanded)
-            setCategory("All")
-          }}
-          aria-expanded={expanded}
+        <h2 className="section-title">Featured catering packages</h2>
+        <Link
+          href="/packages"
+          className={buttonVariants({
+            variant: "link",
+            className: "px-0 text-[var(--accent-ink)]",
+          })}
         >
-          {expanded ? "Show featured" : "View all packages"}{" "}
-          <ArrowRight size={18} />
-        </Button>
+          View all packages <ArrowRight size={18} />
+        </Link>
       </div>
-      {expanded && (
-        <div className="mt-6 flex flex-wrap items-center gap-2">
-          {categories.map((c) => (
-            <button
-              key={c}
-              aria-pressed={category === c}
-              className="rounded-full border border-current/25 px-4 py-2 text-sm aria-pressed:bg-[#19553e] aria-pressed:text-white"
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
-          <span aria-live="polite" className="ml-auto text-sm">
-            {visible.length} packages
-          </span>
-        </div>
-      )}
       <div className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-3">
-        {visible.map((item) => (
+        {packages.map((item) => (
           <article key={item.title} className="group relative flex flex-col">
             <div className="relative aspect-[1.54] overflow-hidden rounded-2xl">
               <Image

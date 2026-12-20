@@ -1,4 +1,5 @@
 import { Input } from "@/components/ui/input"
+import Link from "next/link"
 import { Brand, links } from "./brand"
 import { ArrowRight } from "lucide-react"
 
@@ -16,9 +17,9 @@ export function Footer() {
           <div className="grid content-start gap-3">
             <h3 className="mb-2 font-semibold">Quick links</h3>
             {links.map(([label, url]) => (
-              <a key={url} href={url}>
+              <Link key={url} href={url}>
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
           <div className="grid content-start gap-3">
@@ -26,8 +27,8 @@ export function Footer() {
             <a className="break-all" href="mailto:hello@caterpro.example">
               hello@caterpro.example
             </a>
-            <a href="#guide">How it works</a>
-            <a href="#partner">Partner with us</a>
+            <Link href="/#guide">How it works</Link>
+            <Link href="/#partner">Partner with us</Link>
           </div>
           <div className="col-span-2 md:col-span-1">
             <h3 className="mb-4 font-semibold">Newsletter</h3>

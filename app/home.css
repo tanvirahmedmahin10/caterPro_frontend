@@ -3,7 +3,7 @@
     scroll-behavior: smooth;
   }
 }
-#home {
+:is(#home, .public-catalog) {
   --paper: #fff;
   --ink: #101c35;
   --muted-ink: #465570;
@@ -12,23 +12,23 @@
   background: var(--paper);
   color: var(--ink);
 }
-.dark #home {
+.dark :is(#home, .public-catalog) {
   --paper: #112920;
   --ink: #fbfaf1;
   --muted-ink: #d4ded8;
   --wash: #1b382d;
   --accent-ink: #ffda99;
 }
-#home .frame {
+:is(#home, .public-catalog) .frame {
   width: min(88%, 1160px);
   margin-inline: auto;
 }
-#home .display,
-#home .section-title {
+:is(#home, .public-catalog) .display,
+:is(#home, .public-catalog) .section-title {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 600;
 }
-#home .section-title {
+:is(#home, .public-catalog) .section-title {
   font-size: clamp(1.8rem, 2.5vw, 2.15rem);
   letter-spacing: -0.04em;
   line-height: 1.1;
@@ -36,7 +36,7 @@
 #home button {
   cursor: pointer;
 }
-#home footer a:hover {
+:is(#home, .public-catalog) footer a:hover {
   text-decoration: underline;
 }
 #home .popup {
@@ -52,7 +52,7 @@
   background: #041c15a6;
 }
 @media (max-width: 960px) {
-  #home .frame {
+  :is(#home, .public-catalog) .frame {
     width: 90%;
   }
 }

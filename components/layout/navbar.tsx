@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { authClient, authServerURL } from "@/lib/auth-client"
 import { Menu, X } from "lucide-react"
 import toast from "react-hot-toast"
@@ -58,6 +59,7 @@ function VerifiedUserName() {
 }
 
 export function Navbar() {
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const { data: session, isPending } = authClient.useSession()
   const [signingOut, setSigningOut] = useState(false)
@@ -90,14 +92,20 @@ export function Navbar() {
           className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-5 bg-[var(--paper)] px-[6%] py-6 shadow-lg lg:static lg:flex lg:flex-row lg:gap-9 lg:p-0 lg:shadow-none`}
         >
           {links.map(([label, href]) => (
-            <a
+            <Link
               key={href}
               href={href}
               onClick={() => setOpen(false)}
-              className="text-sm font-medium transition-colors first:underline first:decoration-[#056047] first:underline-offset-8 hover:text-[var(--accent-ink)]"
+              aria-current={
+                pathname === href ||
+                (href === "/packages" && pathname.startsWith("/packages/"))
+                  ? "page"
+                  : undefined
+              }
+              className="text-sm font-medium transition-colors hover:text-[var(--accent-ink)] aria-[current=page]:underline aria-[current=page]:decoration-[var(--accent-ink)] aria-[current=page]:underline-offset-8"
             >
               {label}
-            </a>
+            </Link>
           ))}
           {session && (
             <Link

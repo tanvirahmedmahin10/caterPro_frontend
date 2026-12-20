@@ -14,9 +14,14 @@ export function packagePriceInput(minorUnits: number): `${number}` {
   return `${digits.slice(0, -2)}.${digits.slice(-2)}` as `${number}`
 }
 
-export function parsePackagePrice(value: string): number | null {
+export function parsePackagePrice(
+  value: string,
+  allowZero = false
+): number | null {
   if (!/^\d+(?:\.\d{1,2})?$/.test(value)) return null
   const [whole, decimals = ""] = value.split(".")
   const minorUnits = Number(`${whole}${decimals.padEnd(2, "0")}`)
-  return Number.isSafeInteger(minorUnits) && minorUnits > 0 ? minorUnits : null
+  return Number.isSafeInteger(minorUnits) && (allowZero || minorUnits > 0)
+    ? minorUnits
+    : null
 }
