@@ -29,6 +29,7 @@ export type CustomerBooking = BookingRequest & {
   totalAmount: number
   bookingStatus: string
   paymentStatus: string
+  paymentRecordMissing?: boolean
   hasReview?: boolean
   statusHistory?: { status: string; updatedAt: string; note?: string }[]
 }

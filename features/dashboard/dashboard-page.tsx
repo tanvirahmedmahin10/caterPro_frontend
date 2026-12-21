@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { Suspense } from "react"
 import { Brand } from "@/components/layout/brand"
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -12,6 +13,7 @@ import {
   DashboardNav,
   DashboardSignOut,
 } from "./dashboard-controls"
+import { AnalyticsOverview } from "./analytics-overview"
 
 const dashboardTitles: Record<DashboardRole, string> = {
   ADMIN: "Admin dashboard",
@@ -79,9 +81,23 @@ export async function DashboardPage({
         </header>
         <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
           {children ?? (
-            <h1 className="border-b pb-6 font-serif text-4xl font-semibold tracking-tight wrap-break-word sm:text-5xl">
-              Welcome, {session.name}
-            </h1>
+            <div className="space-y-8">
+              <h1 className="border-b pb-6 font-serif text-4xl font-semibold tracking-tight wrap-break-word sm:text-5xl">
+                Welcome, {session.name}
+              </h1>
+              <Suspense
+                fallback={
+                  <p role="status" className="text-sm text-muted-foreground">
+                    Loading dashboard analytics…
+                  </p>
+                }
+              >
+                <AnalyticsOverview
+                  role={session.role}
+                  request={session.request}
+                />
+              </Suspense>
+            </div>
           )}
         </main>
       </div>

@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog"
 import { formatPackagePrice } from "@/features/packages/package-price"
 import type { CustomerBooking } from "./booking-api"
-import { formatBookingDate, formatBookingStatus } from "./booking-date"
+import { formatBookingDate, formatBookingStatus, formatPaymentStatus } from "./booking-date"
 
 export function BookingDetailsDialog({
   booking,
@@ -39,7 +39,7 @@ export function BookingDetailsDialog({
     ["Minimum guests", item.minimumGuestCount],
     ["Total amount", formatPackagePrice(booking.totalAmount)],
     ["Booking status", formatBookingStatus(booking.bookingStatus)],
-    ["Payment status", formatBookingStatus(booking.paymentStatus)],
+    ["Payment status", formatPaymentStatus(booking)],
     ...(booking.createdAt
       ? [["Requested on (Dhaka)", formatBookingDate(booking.createdAt)]]
       : []),

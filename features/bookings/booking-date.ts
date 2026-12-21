@@ -20,3 +20,7 @@ export function formatBookingStatus(status: string) {
   const words = status.toLowerCase().replaceAll("_", " ")
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
+
+export function formatPaymentStatus(booking: { paymentStatus: string; paymentRecordMissing?: boolean }) {
+  return booking.paymentRecordMissing ? "Payment record missing" : formatBookingStatus(booking.paymentStatus)
+}

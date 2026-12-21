@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/table"
 import { formatPackagePrice } from "@/features/packages/package-price"
 import { bookingApi, type CustomerBooking } from "./booking-api"
-import { formatBookingDate, formatBookingStatus } from "./booking-date"
+import { formatBookingDate, formatBookingStatus, formatPaymentStatus } from "./booking-date"
 import { BookingDetailsDialog } from "./booking-details-dialog"
 import { ReviewDialog } from "./review-dialog"
 
@@ -187,7 +187,7 @@ export function CustomerBookings() {
                   </TableCell>
                   <TableCell>
                     <Badge variant="outline">
-                      {formatBookingStatus(booking.paymentStatus)}
+                      {formatPaymentStatus(booking)}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">

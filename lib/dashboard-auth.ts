@@ -12,7 +12,12 @@ export const dashboardPaths = {
 export type DashboardRole = keyof typeof dashboardPaths
 
 type DashboardSession =
-  | { status: "verified"; name: string; role: DashboardRole }
+  | {
+      status: "verified"
+      name: string
+      role: DashboardRole
+      request: (path: string) => Promise<Response>
+    }
   | { status: "anonymous" | "denied" | "unavailable" }
 
 export async function verifyDashboardSession(): Promise<DashboardSession> {
@@ -26,18 +31,17 @@ export async function verifyDashboardSession(): Promise<DashboardSession> {
   const headers = new Headers({
     Cookie: `${sessionCookie.name}=${encodeURIComponent(sessionCookie.value)}`,
   })
-  const options = {
-    headers,
-    cache: "no-store",
-    redirect: "error",
-    signal: AbortSignal.timeout(5000),
-  } as const
+  function request(path: string) {
+    return fetch(new URL(path, authServerURL), {
+      headers,
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(5000),
+    })
+  }
 
   try {
-    const tokenResponse = await fetch(
-      new URL("/api/auth/token", authServerURL),
-      options
-    )
+    const tokenResponse = await request("/api/auth/token")
     if (tokenResponse.status === 401) return { status: "anonymous" }
     if (tokenResponse.status === 403) return { status: "denied" }
     if (!tokenResponse.ok) return { status: "unavailable" }
@@ -48,10 +52,7 @@ export async function verifyDashboardSession(): Promise<DashboardSession> {
     }
     headers.set("Authorization", `Bearer ${credentials.token}`)
 
-    const response = await fetch(
-      new URL("/api/v1/auth/me", authServerURL),
-      options
-    )
+    const response = await request("/api/v1/auth/me")
     if (response.status === 401) return { status: "anonymous" }
     if (response.status === 403) return { status: "denied" }
     if (!response.ok) return { status: "unavailable" }
@@ -63,7 +64,7 @@ export async function verifyDashboardSession(): Promise<DashboardSession> {
       return { status: "denied" }
     }
     if (typeof name !== "string") return { status: "unavailable" }
-    return { status: "verified", name, role }
+    return { status: "verified", name, role, request }
   } catch {
     return { status: "unavailable" }
   }
