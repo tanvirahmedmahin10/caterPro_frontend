@@ -1,27 +1,57 @@
 "use client"
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
-import { ArrowUp, Utensils } from "lucide-react"
+import { ArrowUp, LoaderCircle, Utensils } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
+import { requestAuthenticatedApi } from "@/lib/authenticated-api"
+import { cn } from "@/lib/utils"
+import { AssistantReply } from "./assistant-reply"
+
+type Message = { role: "user" | "assistant"; text: string }
 
 export function CateringChat() {
   const [draft, setDraft] = useState("")
-  const [messages, setMessages] = useState<string[]>([])
+  const [messages, setMessages] = useState<Message[]>([])
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState("")
   const transcript = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const log = transcript.current
     if (log) log.scrollTop = log.scrollHeight
-  }, [messages])
+  }, [messages, pending])
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const message = draft.trim()
-    if (!message) return
+    if (!message || pending) return
 
-    setMessages((current) => [...current, message])
+    setPending(true)
+    setError("")
+    setMessages((current) => [...current, { role: "user", text: message }])
     setDraft("")
+
+    try {
+      const { message: reply } = await requestAuthenticatedApi(
+        "/api/v1/chats",
+        { method: "POST", json: { text: message } }
+      )
+      if (typeof reply !== "string" || !reply.trim()) {
+        throw new Error("The assistant returned an empty reply.")
+      }
+      setMessages((current) => [...current, { role: "assistant", text: reply }])
+    } catch (error) {
+      setMessages((current) => current.slice(0, -1))
+      setDraft(message)
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Couldn’t get a reply. Try again."
+      )
+    } finally {
+      setPending(false)
+    }
   }
 
   return (
@@ -61,13 +91,31 @@ export function CateringChat() {
 
           <ol className="space-y-3">
             {messages.map((message, index) => (
-              <li key={index} className="flex justify-end">
-                <p className="max-w-[85%] rounded-2xl rounded-br-sm bg-emerald-50 px-4 py-2.5 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap text-[#056047] dark:bg-emerald-950 dark:text-emerald-100">
-                  <span className="sr-only">You: </span>
-                  {message}
-                </p>
+              <li
+                key={index}
+                className={cn("flex", message.role === "user" && "justify-end")}
+              >
+                {message.role === "user" ? (
+                  <p className="max-w-[85%] rounded-2xl rounded-br-sm bg-emerald-50 px-4 py-2.5 text-sm leading-relaxed wrap-break-word whitespace-pre-wrap text-[#056047] dark:bg-emerald-950 dark:text-emerald-100">
+                    <span className="sr-only">You: </span>
+                    {message.text}
+                  </p>
+                ) : (
+                  <AssistantReply text={message.text} />
+                )}
               </li>
             ))}
+            {pending && (
+              <li className="flex">
+                <p className="flex items-center gap-2 rounded-2xl rounded-bl-sm bg-muted px-4 py-2.5 text-sm text-muted-foreground">
+                  <LoaderCircle
+                    aria-hidden="true"
+                    className="size-4 motion-safe:animate-spin"
+                  />
+                  Assistant is thinking…
+                </p>
+              </li>
+            )}
           </ol>
         </div>
 
@@ -76,6 +124,8 @@ export function CateringChat() {
             <Textarea
               aria-label="Message"
               placeholder="Ask about catering…"
+              maxLength={4000}
+              readOnly={pending}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={(event) => {
@@ -94,15 +144,17 @@ export function CateringChat() {
               type="submit"
               size="icon-lg"
               aria-label="Send message"
-              disabled={!draft.trim()}
+              disabled={pending || !draft.trim()}
               className="size-11 bg-[#056047] text-white hover:bg-[#064e3b]"
             >
               <ArrowUp aria-hidden="true" />
             </Button>
           </form>
-          <p className="mt-2 text-xs text-muted-foreground">
-            Assistant replies are coming soon.
-          </p>
+          {error && (
+            <p role="alert" className="mt-2 text-xs text-destructive">
+              {error}
+            </p>
+          )}
         </div>
       </div>
     </section>
