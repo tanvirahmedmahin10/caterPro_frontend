@@ -13,6 +13,7 @@ import {
   PackageOpen,
   Tags,
   UserCheck,
+  UserRound,
   Users,
 } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -75,6 +76,9 @@ export function DashboardNav({
       label: "My Bookings",
       Icon: CalendarDays,
     })
+  }
+  if (role === "MANAGER" || role === "CUSTOMER") {
+    links.push({ href: `${href}/profile`, label: "Profile", Icon: UserRound })
   }
   return (
     <nav aria-label="Dashboard" className="space-y-1">
