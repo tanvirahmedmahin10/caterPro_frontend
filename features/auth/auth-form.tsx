@@ -18,7 +18,13 @@ const photoUploadErrors: Partial<Record<number, string>> = {
   503: "Photo uploads are unavailable on this server. You can continue without a photo.",
 }
 
-export function AuthForm({ mode }: { mode: "login" | "register" }) {
+export function AuthForm({
+  mode,
+  returnTo = "/dashboard",
+}: {
+  mode: "login" | "register"
+  returnTo?: string
+}) {
   const registering = mode === "register"
   const router = useRouter()
   const [error, setError] = useState("")
@@ -111,7 +117,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         }
         if (accountCreated) toast.success("Profile photo uploaded.")
       }
-      router.replace(registering ? "/" : "/dashboard")
+      router.replace(registering ? "/" : returnTo)
     } catch {
       reportError("Couldn’t connect. Please try again.")
     } finally {

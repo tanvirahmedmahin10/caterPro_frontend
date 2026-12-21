@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { formatPackagePrice } from "@/features/packages/package-price"
 import {
   getPublicCategory,
@@ -74,19 +74,16 @@ export default async function PackageDetailsPage({
               </dd>
             </div>
           </dl>
-          <div className="space-y-2">
-            <Button
-              size="lg"
-              disabled
-              aria-describedby="booking-status"
-              className="bg-[#056047] text-white"
-            >
-              Book This Package
-            </Button>
-            <p id="booking-status" className="text-sm text-[var(--muted-ink)]">
-              Online booking is coming soon.
-            </p>
-          </div>
+          <Link
+            href={`/packages/${item._id}/book`}
+            prefetch={false}
+            className={buttonVariants({
+              size: "lg",
+              className: "bg-[#056047] text-white hover:bg-[#174e3e]",
+            })}
+          >
+            Book This Package
+          </Link>
         </div>
       </div>
       <div className="grid items-start gap-10 border-t border-current/10 pt-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-14">

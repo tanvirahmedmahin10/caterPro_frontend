@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import toast from "react-hot-toast"
 import {
+  CalendarDays,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -52,6 +53,13 @@ export function DashboardNav({
       href: "/dashboard/manager/packages",
       label: "Packages",
       Icon: PackageOpen,
+    })
+  }
+  if (role === "CUSTOMER") {
+    links.push({
+      href: "/dashboard/customer/bookings",
+      label: "My Bookings",
+      Icon: CalendarDays,
     })
   }
   return (
