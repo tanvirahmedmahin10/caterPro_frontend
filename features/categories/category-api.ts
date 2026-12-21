@@ -11,6 +11,7 @@ export type CategoryInput = {
 }
 
 export type Category = CategoryInput & { _id: string }
+export type CategoryOption = Pick<Category, "_id" | "name" | "isActive">
 
 export type CategoryPage = {
   categories: Category[]
@@ -22,9 +23,10 @@ export type CategoryPage = {
 const categoryPath = "/api/v1/categories"
 
 export const categoryApi = {
-  listActive(page: number, signal: AbortSignal) {
-    return requestAuthenticatedData<CategoryPage>(
-      `${categoryPath}?page=${page}&limit=100`,
+  listOptions(includeInactive: boolean, signal: AbortSignal) {
+    const query = includeInactive ? "?includeInactive=true" : ""
+    return requestAuthenticatedData<CategoryOption[]>(
+      `${categoryPath}/options${query}`,
       { signal }
     )
   },
@@ -39,7 +41,7 @@ export const categoryApi = {
   create(input: CategoryInput) {
     return requestAuthenticatedData<Category>(categoryPath, {
       method: "POST",
-      body: JSON.stringify(input),
+      json: input,
     })
   },
 
@@ -48,7 +50,7 @@ export const categoryApi = {
       `${categoryPath}/${encodeURIComponent(id)}`,
       {
         method: "PATCH",
-        body: JSON.stringify(changes),
+        json: changes,
       }
     )
   },

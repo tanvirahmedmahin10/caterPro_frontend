@@ -4,7 +4,7 @@ import { Search } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import type { Category } from "@/features/categories/category-api"
+import type { CategoryOption } from "@/features/categories/category-api"
 
 export function CatalogFilters({
   filters,
@@ -12,7 +12,7 @@ export function CatalogFilters({
   error,
 }: {
   filters: URLSearchParams
-  categories: Category[]
+  categories: CategoryOption[]
   error?: string
 }) {
   return (

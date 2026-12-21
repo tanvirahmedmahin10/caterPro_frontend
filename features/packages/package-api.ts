@@ -1,4 +1,4 @@
-import { categoryApi, type Category } from "@/features/categories/category-api"
+import type { CategoryOption } from "@/features/categories/category-api"
 import {
   requestAuthenticatedApi,
   requestAuthenticatedData,
@@ -32,25 +32,14 @@ export type ManagedPackage = Omit<PackageInput, "additionalInformation"> & {
   isVisible: boolean
 }
 
-export type PackageCategory = Pick<Category, "_id" | "name" | "isActive">
-
-export type PackageFilters = {
-  search?: string
-  categoryId?: string
-  isVisible?: boolean
-}
+export type PackageCategory = CategoryOption
 
 const packagesPath = "/api/v1/packages"
 const managementPath = "/api/v1/management/packages"
 
 export const packageApi = {
-  list(signal: AbortSignal, filters: PackageFilters) {
-    const query = new URLSearchParams()
-    if (filters.search) query.set("search", filters.search)
-    if (filters.categoryId) query.set("categoryId", filters.categoryId)
-    if (filters.isVisible !== undefined)
-      query.set("isVisible", String(filters.isVisible))
-    const path = query.size ? `${managementPath}?${query}` : managementPath
+  list(query: string, signal: AbortSignal) {
+    const path = query ? `${managementPath}?${query}` : managementPath
     return requestAuthenticatedData<ManagedPackage[]>(path, {
       signal,
     })
@@ -66,7 +55,7 @@ export const packageApi = {
   create(input: PackageInput) {
     return requestAuthenticatedData<ManagedPackage>(packagesPath, {
       method: "POST",
-      body: JSON.stringify(input),
+      json: input,
     })
   },
 
@@ -75,7 +64,7 @@ export const packageApi = {
       `${packagesPath}/${encodeURIComponent(id)}`,
       {
         method: "PATCH",
-        body: JSON.stringify(input),
+        json: input,
       }
     )
   },
@@ -86,25 +75,4 @@ export const packageApi = {
       { method: "DELETE" }
     )
   },
-}
-
-export async function listPackageCategories(
-  signal: AbortSignal,
-  includeInactive: boolean
-) {
-  const categories: PackageCategory[] = []
-  for (let page = 1; ; page += 1) {
-    const result = includeInactive
-      ? await categoryApi.list(page, signal)
-      : await categoryApi.listActive(page, signal)
-    categories.push(
-      ...result.categories.map(({ _id, name, isActive }) => ({
-        _id,
-        name,
-        isActive,
-      }))
-    )
-    if (page * result.limit >= result.total || result.categories.length === 0)
-      return categories
-  }
 }

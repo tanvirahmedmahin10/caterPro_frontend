@@ -1,6 +1,9 @@
 import "server-only"
 
-import type { Category, CategoryPage } from "@/features/categories/category-api"
+import type {
+  Category,
+  CategoryOption,
+} from "@/features/categories/category-api"
 import { authServerURL } from "@/lib/auth-url"
 import type { ManagedPackage } from "./package-api"
 
@@ -61,13 +64,8 @@ export async function getPublicCategory(id: string) {
 }
 
 export async function listPublicCategories() {
-  const categories: Category[] = []
-  for (let page = 1; ; page += 1) {
-    const { data } = await requireData<ApiResult<CategoryPage>>(
-      await fetchPublic(`/categories?page=${page}&limit=100`)
-    )
-    categories.push(...data.categories)
-    if (page * data.limit >= data.total || !data.categories.length)
-      return categories
-  }
+  const { data } = await requireData<ApiResult<CategoryOption[]>>(
+    await fetchPublic("/categories/options")
+  )
+  return data
 }

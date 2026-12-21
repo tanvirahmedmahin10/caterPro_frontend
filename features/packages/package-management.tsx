@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { Plus } from "lucide-react"
 import toast from "react-hot-toast"
+import { categoryApi } from "@/features/categories/category-api"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -23,12 +24,10 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import {
-  listPackageCategories,
   packageApi,
   type ManagedPackage,
   type PackageCategory,
   type PackageFields,
-  type PackageFilters,
 } from "./package-api"
 import { PackageDetailsDialog } from "./package-details-dialog"
 import { PackageFormDialog } from "./package-form-dialog"
@@ -44,7 +43,7 @@ export function PackageManagement({
   role?: "ADMIN" | "MANAGER"
 }) {
   const isAdmin = role === "ADMIN"
-  const [filters, setFilters] = useState<PackageFilters>({})
+  const [query, setQuery] = useState("")
   const [packages, setPackages] = useState<ManagedPackage[] | null>(null)
   const [listAttempt, setListAttempt] = useState(0)
   const [loadError, setLoadError] = useState("")
@@ -57,7 +56,7 @@ export function PackageManagement({
 
   useEffect(() => {
     const controller = new AbortController()
-    packageApi.list(controller.signal, filters).then(
+    packageApi.list(query, controller.signal).then(
       (result) => {
         if (!controller.signal.aborted) setPackages(result)
       },
@@ -69,11 +68,11 @@ export function PackageManagement({
       }
     )
     return () => controller.abort()
-  }, [filters, listAttempt])
+  }, [query, listAttempt])
 
   useEffect(() => {
     const controller = new AbortController()
-    listPackageCategories(controller.signal, isAdmin).then(
+    categoryApi.listOptions(isAdmin, controller.signal).then(
       (result) => {
         if (!controller.signal.aborted) setCategories(result)
       },
@@ -95,13 +94,12 @@ export function PackageManagement({
 
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const fields = new FormData(event.currentTarget)
-    const visibility = fields.get("visibility")
-    setFilters({
-      search: String(fields.get("search") ?? "").trim() || undefined,
-      categoryId: String(fields.get("categoryId") ?? "") || undefined,
-      isVisible: visibility ? visibility === "visible" : undefined,
-    })
+    const params = new URLSearchParams()
+    for (const [name, value] of new FormData(event.currentTarget)) {
+      if (typeof value === "string" && value.trim())
+        params.set(name, value.trim())
+    }
+    setQuery(params.toString())
     loadPackages()
   }
 
@@ -146,18 +144,21 @@ export function PackageManagement({
         () => packageApi.create({ ...input, isAvailable }),
         "Package created."
       )
-    } else if (dialog?.kind === "edit") {
-      const { categoryId, ...changes } = input
-      void mutate(
-        () =>
-          packageApi.update(dialog.item._id, {
-            ...changes,
-            ...(categoryId !== dialog.item.categoryId && { categoryId }),
-            ...(!isAdmin && { isAvailable }),
-          }),
-        "Package updated."
-      )
+      return
     }
+
+    if (dialog?.kind !== "edit") return
+
+    const { categoryId, ...fields } = input
+    const changes: Partial<PackageFields & { isAvailable: boolean }> = fields
+    // Keep the current category when editing a package in an inactive category.
+    if (categoryId !== dialog.item.categoryId) changes.categoryId = categoryId
+    if (!isAdmin) changes.isAvailable = isAvailable
+
+    void mutate(
+      () => packageApi.update(dialog.item._id, changes),
+      "Package updated."
+    )
   }
 
   function togglePackage(item: ManagedPackage) {
@@ -175,8 +176,6 @@ export function PackageManagement({
       )
     }
   }
-
-  const hasFilters = Object.values(filters).some((value) => value !== undefined)
 
   return (
     <section aria-labelledby="packages-heading" className="space-y-5">
@@ -204,7 +203,7 @@ export function PackageManagement({
             className="grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(2,minmax(0,1fr))_auto]"
             onSubmit={applyFilters}
             onReset={() => {
-              setFilters({})
+              setQuery("")
               loadPackages()
             }}
           >
@@ -234,12 +233,12 @@ export function PackageManagement({
             </label>
             <label className="grid gap-2 text-sm font-medium">
               Visibility
-              <NativeSelect name="visibility" className="w-full">
+              <NativeSelect name="isVisible" className="w-full">
                 <NativeSelectOption value="">
                   All visibility statuses
                 </NativeSelectOption>
-                <NativeSelectOption value="visible">Visible</NativeSelectOption>
-                <NativeSelectOption value="hidden">Hidden</NativeSelectOption>
+                <NativeSelectOption value="true">Visible</NativeSelectOption>
+                <NativeSelectOption value="false">Hidden</NativeSelectOption>
               </NativeSelect>
             </label>
             <div className="flex gap-2">
@@ -287,7 +286,7 @@ export function PackageManagement({
       ) : packages.length === 0 ? (
         <p className="border-t py-5 text-sm text-muted-foreground">
           {isAdmin
-            ? hasFilters
+            ? query
               ? "No packages match your filters."
               : "There are no packages yet."
             : "You haven’t created any packages yet."}
