@@ -1,4 +1,5 @@
 import Image from "next/image"
+import type { ReactNode } from "react"
 import {
   Dialog,
   DialogContent,
@@ -12,13 +13,21 @@ import { formatBookingDate, formatBookingStatus } from "./booking-date"
 
 export function BookingDetailsDialog({
   booking,
+  customerName,
+  managerName,
   onClose,
+  children,
 }: {
   booking: CustomerBooking
+  customerName?: string
+  managerName?: string
   onClose: () => void
+  children?: ReactNode
 }) {
   const item = booking.packageSnapshot
   const details = [
+    ...(customerName ? [["Customer", customerName]] : []),
+    ...(managerName ? [["Manager", managerName]] : []),
     ["Event name", booking.eventName],
     ["Event type", booking.eventType],
     ["Event date and time (Dhaka)", formatBookingDate(booking.eventDate)],
@@ -33,6 +42,9 @@ export function BookingDetailsDialog({
     ["Payment status", formatBookingStatus(booking.paymentStatus)],
     ...(booking.createdAt
       ? [["Requested on (Dhaka)", formatBookingDate(booking.createdAt)]]
+      : []),
+    ...(booking.completedAt
+      ? [["Completed on (Dhaka)", formatBookingDate(booking.completedAt)]]
       : []),
   ]
 
@@ -117,6 +129,7 @@ export function BookingDetailsDialog({
             </ul>
           </section>
         )}
+        {children}
       </DialogContent>
     </Dialog>
   )

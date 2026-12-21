@@ -1,9 +1,17 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import toast from "react-hot-toast"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import {
   Table,
   TableBody,
@@ -20,6 +28,10 @@ import { BookingDetailsDialog } from "./booking-details-dialog"
 export function CustomerBookings() {
   const [bookings, setBookings] = useState<CustomerBooking[] | null>(null)
   const [selected, setSelected] = useState<CustomerBooking | null>(null)
+  const [cancellation, setCancellation] = useState<CustomerBooking | null>(null)
+  const [cancelError, setCancelError] = useState("")
+  const [cancelling, setCancelling] = useState(false)
+  const cancellationPending = useRef(false)
   const [error, setError] = useState("")
   const [attempt, setAttempt] = useState(0)
 
@@ -27,7 +39,10 @@ export function CustomerBookings() {
     const controller = new AbortController()
     bookingApi.list(controller.signal).then(
       (result) => {
-        if (!controller.signal.aborted) setBookings(result)
+        if (!controller.signal.aborted) {
+          setError("")
+          setBookings(result)
+        }
       },
       (error: unknown) => {
         if (!controller.signal.aborted)
@@ -40,6 +55,36 @@ export function CustomerBookings() {
     )
     return () => controller.abort()
   }, [attempt])
+
+  async function cancelBooking() {
+    if (!cancellation || cancellationPending.current) return
+    cancellationPending.current = true
+    setCancelling(true)
+    setCancelError("")
+    try {
+      const updated = await bookingApi.updateStatus(
+        cancellation._id,
+        "CANCELLED"
+      )
+      setBookings(
+        (current) =>
+          current?.map((entry) =>
+            entry._id === updated._id ? updated : entry
+          ) ?? null
+      )
+      setCancellation(null)
+      toast.success("Booking cancelled.")
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Couldn’t cancel the booking."
+      setCancelError(message)
+      toast.error(message)
+      setAttempt((value) => value + 1)
+    } finally {
+      cancellationPending.current = false
+      setCancelling(false)
+    }
+  }
 
   return (
     <section aria-labelledby="customer-bookings-heading" className="space-y-5">
@@ -96,7 +141,7 @@ export function CustomerBookings() {
                 <TableHead scope="col">Booking status</TableHead>
                 <TableHead scope="col">Payment status</TableHead>
                 <TableHead scope="col" className="text-right">
-                  Details
+                  Actions
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -125,13 +170,28 @@ export function CustomerBookings() {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button
-                      variant="ghost"
-                      aria-label={`View booking ${booking.bookingId}`}
-                      onClick={() => setSelected(booking)}
-                    >
-                      View
-                    </Button>
+                    <div className="flex justify-end gap-1">
+                      <Button
+                        variant="ghost"
+                        aria-label={`View booking ${booking.bookingId}`}
+                        onClick={() => setSelected(booking)}
+                      >
+                        View
+                      </Button>
+                      {booking.bookingStatus === "PENDING" && (
+                        <Button
+                          variant="ghost"
+                          className="text-destructive hover:text-destructive"
+                          aria-label={`Cancel booking ${booking.bookingId}`}
+                          onClick={() => {
+                            setCancelError("")
+                            setCancellation(booking)
+                          }}
+                        >
+                          Cancel booking
+                        </Button>
+                      )}
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
@@ -144,6 +204,44 @@ export function CustomerBookings() {
           booking={selected}
           onClose={() => setSelected(null)}
         />
+      )}
+      {cancellation && (
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open && !cancelling) setCancellation(null)
+          }}
+        >
+          <DialogContent showCloseButton={!cancelling}>
+            <DialogHeader>
+              <DialogTitle>Cancel booking</DialogTitle>
+              <DialogDescription className="wrap-anywhere">
+                Cancel the booking for {cancellation.eventName}?
+              </DialogDescription>
+            </DialogHeader>
+            {cancelError && (
+              <p role="alert" className="text-sm text-destructive">
+                {cancelError}
+              </p>
+            )}
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                disabled={cancelling}
+                onClick={() => setCancellation(null)}
+              >
+                Keep booking
+              </Button>
+              <Button
+                variant="destructive"
+                disabled={cancelling}
+                onClick={() => void cancelBooking()}
+              >
+                {cancelling ? "Cancelling…" : "Cancel booking"}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       )}
     </section>
   )

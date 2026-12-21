@@ -16,6 +16,7 @@ export type CustomerBooking = BookingRequest & {
   _id: string
   bookingId: string
   createdAt?: string
+  completedAt?: string
   packageSnapshot: {
     name: string
     description: string
@@ -31,6 +32,30 @@ export type CustomerBooking = BookingRequest & {
   statusHistory?: { status: string; updatedAt: string; note?: string }[]
 }
 
+export type ManagerBooking = CustomerBooking & { customerName?: string }
+
+export type BookingIssue = {
+  _id: string
+  status: "OPEN" | "RESOLVED"
+  note: string
+  recordedAt: string
+  resolution?: string
+  resolvedAt?: string
+}
+
+export type AdminBooking = ManagerBooking & {
+  managerId: string
+  managerName?: string
+  issues?: BookingIssue[]
+}
+
+type BookingIssueChange =
+  | { action: "REPORT"; note: string }
+  | { action: "RESOLVE"; issueId: string; note: string }
+
+export type ManagerBookingStatus =
+  "CONFIRMED" | "REJECTED" | "PREPARATION" | "IN_PROGRESS" | "COMPLETED"
+
 const bookingPath = "/api/v1/bookings"
 
 export const bookingApi = {
@@ -43,5 +68,32 @@ export const bookingApi = {
 
   list(signal: AbortSignal) {
     return requestAuthenticatedData<CustomerBooking[]>(bookingPath, { signal })
+  },
+
+  listForManager(signal: AbortSignal) {
+    return requestAuthenticatedData<ManagerBooking[]>(bookingPath, { signal })
+  },
+
+  listForAdmin(query: string, signal: AbortSignal) {
+    const path = query ? `${bookingPath}?${query}` : bookingPath
+    return requestAuthenticatedData<AdminBooking[]>(path, { signal })
+  },
+
+  updateStatus(
+    id: string,
+    status: ManagerBookingStatus | "CANCELLED",
+    reason?: string
+  ) {
+    return requestAuthenticatedData<CustomerBooking>(
+      `${bookingPath}/${encodeURIComponent(id)}/status`,
+      { method: "PATCH", json: { status, reason } }
+    )
+  },
+
+  updateIssue(id: string, input: BookingIssueChange) {
+    return requestAuthenticatedData<AdminBooking>(
+      `${bookingPath}/${encodeURIComponent(id)}/issue`,
+      { method: "PATCH", json: input }
+    )
   },
 }

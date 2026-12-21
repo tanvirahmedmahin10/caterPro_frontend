@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation"
 import toast from "react-hot-toast"
 import {
   CalendarDays,
+  ClipboardList,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -42,6 +43,11 @@ export function DashboardNav({
       { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
       { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags },
       {
+        href: "/dashboard/admin/bookings",
+        label: "Bookings",
+        Icon: ClipboardList,
+      },
+      {
         href: "/dashboard/admin/packages",
         label: "Packages",
         Icon: PackageOpen,
@@ -49,11 +55,19 @@ export function DashboardNav({
     )
   }
   if (role === "MANAGER") {
-    links.push({
-      href: "/dashboard/manager/packages",
-      label: "Packages",
-      Icon: PackageOpen,
-    })
+    links.push(
+      {
+        href: "/dashboard/manager/packages",
+        label: "Packages",
+        Icon: PackageOpen,
+      },
+      {
+        href: "/dashboard/manager/bookings",
+        label: "Bookings",
+        Icon: ClipboardList,
+      },
+      { href: "/dashboard/manager/events", label: "Events", Icon: CalendarDays }
+    )
   }
   if (role === "CUSTOMER") {
     links.push({
