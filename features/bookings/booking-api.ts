@@ -70,6 +70,13 @@ export const bookingApi = {
     return requestAuthenticatedData<CustomerBooking[]>(bookingPath, { signal })
   },
 
+  startCheckout(id: string) {
+    return requestAuthenticatedData<{ checkoutUrl: string }>(
+      `${bookingPath}/${encodeURIComponent(id)}/payments`,
+      { method: "POST" }
+    )
+  },
+
   listForManager(signal: AbortSignal) {
     return requestAuthenticatedData<ManagerBooking[]>(bookingPath, { signal })
   },

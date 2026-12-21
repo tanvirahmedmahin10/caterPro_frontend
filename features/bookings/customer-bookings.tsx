@@ -32,6 +32,8 @@ export function CustomerBookings() {
   const [cancelError, setCancelError] = useState("")
   const [cancelling, setCancelling] = useState(false)
   const cancellationPending = useRef(false)
+  const [payingId, setPayingId] = useState<string | null>(null)
+  const paymentPending = useRef(false)
   const [error, setError] = useState("")
   const [attempt, setAttempt] = useState(0)
 
@@ -55,6 +57,23 @@ export function CustomerBookings() {
     )
     return () => controller.abort()
   }, [attempt])
+
+  async function pay(bookingId: string) {
+    if (paymentPending.current) return
+    paymentPending.current = true
+    setPayingId(bookingId)
+    try {
+      const { checkoutUrl } = await bookingApi.startCheckout(bookingId)
+      window.location.assign(checkoutUrl)
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Couldn’t open checkout."
+      )
+    } finally {
+      paymentPending.current = false
+      setPayingId(null)
+    }
+  }
 
   async function cancelBooking() {
     if (!cancellation || cancellationPending.current) return
@@ -178,6 +197,19 @@ export function CustomerBookings() {
                       >
                         View
                       </Button>
+                      {booking.bookingStatus === "COMPLETED" &&
+                        (booking.paymentStatus === "PENDING" ||
+                          booking.paymentStatus === "FAILED") && (
+                          <Button
+                            disabled={payingId !== null}
+                            aria-label={`Pay for booking ${booking.bookingId}`}
+                            onClick={() => void pay(booking._id)}
+                          >
+                            {payingId === booking._id
+                              ? "Opening checkout…"
+                              : "Pay"}
+                          </Button>
+                        )}
                       {booking.bookingStatus === "PENDING" && (
                         <Button
                           variant="ghost"
