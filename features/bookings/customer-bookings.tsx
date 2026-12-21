@@ -24,10 +24,12 @@ import { formatPackagePrice } from "@/features/packages/package-price"
 import { bookingApi, type CustomerBooking } from "./booking-api"
 import { formatBookingDate, formatBookingStatus } from "./booking-date"
 import { BookingDetailsDialog } from "./booking-details-dialog"
+import { ReviewDialog } from "./review-dialog"
 
 export function CustomerBookings() {
   const [bookings, setBookings] = useState<CustomerBooking[] | null>(null)
   const [selected, setSelected] = useState<CustomerBooking | null>(null)
+  const [reviewBooking, setReviewBooking] = useState<CustomerBooking | null>(null)
   const [cancellation, setCancellation] = useState<CustomerBooking | null>(null)
   const [cancelError, setCancelError] = useState("")
   const [cancelling, setCancelling] = useState(false)
@@ -198,6 +200,19 @@ export function CustomerBookings() {
                         View
                       </Button>
                       {booking.bookingStatus === "COMPLETED" &&
+                        booking.paymentStatus === "PAID" && (
+                          booking.hasReview ? (
+                            <Badge variant="outline" className="self-center">Reviewed</Badge>
+                          ) : (
+                            <Button
+                              aria-label={`Write review for booking ${booking.bookingId}`}
+                              onClick={() => setReviewBooking(booking)}
+                            >
+                              Write Review
+                            </Button>
+                          )
+                        )}
+                      {booking.bookingStatus === "COMPLETED" &&
                         (booking.paymentStatus === "PENDING" ||
                           booking.paymentStatus === "FAILED") && (
                           <Button
@@ -235,6 +250,18 @@ export function CustomerBookings() {
         <BookingDetailsDialog
           booking={selected}
           onClose={() => setSelected(null)}
+        />
+      )}
+      {reviewBooking && (
+        <ReviewDialog
+          booking={reviewBooking}
+          onClose={() => setReviewBooking(null)}
+          onPublished={() => {
+            setBookings((current) => current?.map((booking) => (
+              booking._id === reviewBooking._id ? { ...booking, hasReview: true } : booking
+            )) ?? null)
+            setReviewBooking(null)
+          }}
         />
       )}
       {cancellation && (

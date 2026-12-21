@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { Suspense } from "react"
 import {
   ArrowUpRight,
   CalendarCheck,
@@ -9,6 +10,7 @@ import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { Hero } from "@/features/home/hero"
 import { Packages } from "@/features/home/packages"
+import { Testimonials } from "@/features/home/testimonials"
 import "./home.css"
 
 export const metadata = {
@@ -93,6 +95,9 @@ export default function Page() {
             </div>
           </div>
         </section>
+        <Suspense fallback={null}>
+          <Testimonials />
+        </Suspense>
       </main>
       <Footer />
     </div>

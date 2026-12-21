@@ -29,6 +29,7 @@ export type CustomerBooking = BookingRequest & {
   totalAmount: number
   bookingStatus: string
   paymentStatus: string
+  hasReview?: boolean
   statusHistory?: { status: string; updatedAt: string; note?: string }[]
 }
 
@@ -74,6 +75,13 @@ export const bookingApi = {
     return requestAuthenticatedData<{ checkoutUrl: string }>(
       `${bookingPath}/${encodeURIComponent(id)}/payments`,
       { method: "POST" }
+    )
+  },
+
+  submitReview(id: string, input: { rating: number; comment: string }) {
+    return requestAuthenticatedData<{ hasReview: boolean }>(
+      `${bookingPath}/${encodeURIComponent(id)}/reviews`,
+      { method: "POST", json: input }
     )
   },
 
