@@ -6,7 +6,7 @@ export const metadata = { title: "CaterPro Assistant | CaterPro" }
 export default function CustomerChatPage() {
   return (
     <DashboardPage role="CUSTOMER">
-      <CateringChat />
+      <CateringChat role="CUSTOMER" />
     </DashboardPage>
   )
 }

@@ -72,15 +72,13 @@ export function DashboardNav({
     )
   }
   if (role === "CUSTOMER") {
-    links.push(
-      {
-        href: "/dashboard/customer/bookings",
-        label: "My Bookings",
-        Icon: CalendarDays,
-      },
-      { href: `${href}/chat`, label: "Assistant", Icon: MessageCircle }
-    )
+    links.push({
+      href: "/dashboard/customer/bookings",
+      label: "My Bookings",
+      Icon: CalendarDays,
+    })
   }
+  links.push({ href: `${href}/chat`, label: "Assistant", Icon: MessageCircle })
   if (role === "MANAGER" || role === "CUSTOMER") {
     links.push({ href: `${href}/profile`, label: "Profile", Icon: UserRound })
   }

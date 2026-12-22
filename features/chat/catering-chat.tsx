@@ -5,12 +5,13 @@ import { ArrowUp, LoaderCircle, Utensils } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { requestAuthenticatedApi } from "@/lib/authenticated-api"
+import type { DashboardRole } from "@/lib/dashboard-auth"
 import { cn } from "@/lib/utils"
 import { AssistantReply } from "./assistant-reply"
 
 type Message = { role: "user" | "assistant"; text: string }
 
-export function CateringChat() {
+export function CateringChat({ role }: { role: DashboardRole }) {
   const [draft, setDraft] = useState("")
   const [messages, setMessages] = useState<Message[]>([])
   const [pending, setPending] = useState(false)
@@ -80,11 +81,14 @@ export function CateringChat() {
                 <Utensils aria-hidden="true" className="size-5" />
               </span>
               <h2 className="font-serif text-2xl font-semibold">
-                What are you planning?
+                {role === "CUSTOMER"
+                  ? "What are you planning?"
+                  : "How can I help?"}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Tell us about your event, guest count, and budget, or ask about
-                catering packages and bookings.
+                {role === "CUSTOMER"
+                  ? "Tell us about your event, or ask for your latest booking reference or payment transaction ID."
+                  : "Ask for the latest verified payment transaction ID for bookings you can access."}
               </p>
             </div>
           )}
