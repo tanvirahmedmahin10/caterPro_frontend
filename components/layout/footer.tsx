@@ -2,6 +2,7 @@ import { Input } from "@/components/ui/input"
 import Link from "next/link"
 import { Brand, links } from "./brand"
 import { ArrowRight } from "lucide-react"
+import { contactEmail } from "@/lib/contact"
 
 export function Footer() {
   return (
@@ -24,11 +25,13 @@ export function Footer() {
           </div>
           <div className="grid content-start gap-3">
             <h3 className="mb-2 font-semibold">Get in touch</h3>
-            <a className="break-all" href="mailto:hello@caterpro.example">
-              hello@caterpro.example
-            </a>
+            {contactEmail && (
+              <a className="wrap-anywhere" href={`mailto:${contactEmail}`}>
+                {contactEmail}
+              </a>
+            )}
             <Link href="/#guide">How it works</Link>
-            <Link href="/#partner">Partner with us</Link>
+            <Link href="/contact#partners">Partner with us</Link>
           </div>
           <div className="col-span-2 md:col-span-1">
             <h3 className="mb-4 font-semibold">Newsletter</h3>

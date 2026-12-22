@@ -25,6 +25,6 @@ export function Brand({ href = "/" }: { href?: string }) {
 export const links = [
   ["Home", "/"],
   ["Catering Services", "/packages"],
-  ["About Us", "/#about"],
-  ["Contact", "#contact"],
+  ["About Us", "/about"],
+  ["Contact", "/contact"],
 ]

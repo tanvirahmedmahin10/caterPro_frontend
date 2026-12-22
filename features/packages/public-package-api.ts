@@ -3,6 +3,7 @@ import "server-only"
 import type {
   Category,
   CategoryOption,
+  CategoryPage,
 } from "@/features/categories/category-api"
 import { authServerURL } from "@/lib/auth-url"
 import type { ManagedPackage } from "./package-api"
@@ -68,4 +69,11 @@ export async function listPublicCategories() {
     await fetchPublic("/categories/options")
   )
   return data
+}
+
+export async function listPublicCategoryCards(limit: number) {
+  const { data } = await requireData<ApiResult<CategoryPage>>(
+    await fetchPublic(`/categories?limit=${limit}`)
+  )
+  return data.categories
 }

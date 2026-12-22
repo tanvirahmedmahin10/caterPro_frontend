@@ -79,7 +79,7 @@ export default async function PackageDetailsPage({
             prefetch={false}
             className={buttonVariants({
               size: "lg",
-              className: "bg-[#056047] text-white hover:bg-[#174e3e]",
+              className: "bg-[#056047] text-black hover:bg-[#174e3e]",
             })}
           >
             Book This Package

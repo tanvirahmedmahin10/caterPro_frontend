@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Suspense } from "react"
 import {
   ArrowUpRight,
@@ -10,6 +11,7 @@ import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { Hero } from "@/features/home/hero"
 import { Packages } from "@/features/home/packages"
+import { PopularCategories } from "@/features/home/popular-categories"
 import { Testimonials } from "@/features/home/testimonials"
 import "./home.css"
 
@@ -46,6 +48,7 @@ export default function Page() {
         <div className="border-y border-current/10 bg-[var(--wash)]">
           <Packages />
         </div>
+        <PopularCategories />
         <section id="guide" className="py-16 md:py-20">
           <div className="frame">
             <h2 className="section-title">How it works</h2>
@@ -86,12 +89,12 @@ export default function Page() {
             </p>
             <div id="partner" className="mt-8 border-t border-current/20 pt-7">
               <h3 className="display text-2xl">Do you cater events?</h3>
-              <a
-                href="mailto:hello@caterpro.example?subject=Catering%20partnership"
+              <Link
+                href="/contact#partners"
                 className="mt-4 inline-flex items-center gap-2 font-medium hover:underline"
               >
-                Become a partner <ArrowUpRight size={18} />
-              </a>
+                Become a partner <ArrowUpRight aria-hidden="true" size={18} />
+              </Link>
             </div>
           </div>
         </section>
