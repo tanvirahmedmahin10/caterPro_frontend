@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 import { AssistantReply } from "./assistant-reply"
 
 type Message = { role: "user" | "assistant"; text: string }
+const conversationLimit = 8
 
 export function CateringChat({ role }: { role: DashboardRole }) {
   const [draft, setDraft] = useState("")
@@ -28,6 +29,11 @@ export function CateringChat({ role }: { role: DashboardRole }) {
     const message = draft.trim()
     if (!message || pending) return
 
+    const history = messages
+      .filter((entry) => entry.role === "user")
+      .slice(-conversationLimit)
+      .map((entry) => entry.text)
+
     setPending(true)
     setError("")
     setMessages((current) => [...current, { role: "user", text: message }])
@@ -36,7 +42,7 @@ export function CateringChat({ role }: { role: DashboardRole }) {
     try {
       const { message: reply } = await requestAuthenticatedApi(
         "/api/v1/chats",
-        { method: "POST", json: { text: message } }
+        { method: "POST", json: { text: message, history } }
       )
       if (typeof reply !== "string" || !reply.trim()) {
         throw new Error("The assistant returned an empty reply.")
