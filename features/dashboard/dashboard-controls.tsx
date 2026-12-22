@@ -73,11 +73,18 @@ export function DashboardNav({
     )
   }
   if (role === "CUSTOMER") {
-    links.push({
-      href: "/dashboard/customer/bookings",
-      label: "My Bookings",
-      Icon: CalendarDays,
-    })
+    links.push(
+      {
+        href: "/dashboard/customer/packages",
+        label: "Explore Packages",
+        Icon: PackageOpen,
+      },
+      {
+        href: "/dashboard/customer/bookings",
+        label: "My Bookings",
+        Icon: CalendarDays,
+      }
+    )
   }
   links.push(
     {

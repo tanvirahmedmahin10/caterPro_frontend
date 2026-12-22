@@ -39,8 +39,10 @@ type OpenDialog =
 
 export function PackageManagement({
   role = "MANAGER",
+  managerId,
 }: {
   role?: "ADMIN" | "MANAGER"
+  managerId?: string
 }) {
   const isAdmin = role === "ADMIN"
   const [query, setQuery] = useState("")
@@ -56,7 +58,9 @@ export function PackageManagement({
 
   useEffect(() => {
     const controller = new AbortController()
-    packageApi.list(query, controller.signal).then(
+    const params = new URLSearchParams(query)
+    if (managerId) params.set("managerId", managerId)
+    packageApi.list(params.toString(), controller.signal).then(
       (result) => {
         if (!controller.signal.aborted) setPackages(result)
       },
@@ -68,7 +72,7 @@ export function PackageManagement({
       }
     )
     return () => controller.abort()
-  }, [query, listAttempt])
+  }, [query, listAttempt, managerId])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -184,7 +188,7 @@ export function PackageManagement({
           id="packages-heading"
           className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl"
         >
-          Packages
+          {managerId ? "Manager packages" : "Packages"}
         </h1>
         {!isAdmin && (
           <Button
@@ -288,7 +292,7 @@ export function PackageManagement({
           {isAdmin
             ? query
               ? "No packages match your filters."
-              : "There are no packages yet."
+              : managerId ? "This manager has no packages." : "There are no packages yet."
             : "You haven’t created any packages yet."}
         </p>
       ) : (

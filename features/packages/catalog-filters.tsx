@@ -10,13 +10,15 @@ export function CatalogFilters({
   filters,
   categories,
   error,
+  action = "/packages",
 }: {
   filters: URLSearchParams
   categories: CategoryOption[]
   error?: string
+  action?: string
 }) {
   return (
-    <Form action="/packages" className="space-y-4" aria-label="Package filters">
+    <Form action={action} className="space-y-4" aria-label="Package filters">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_.9fr_.9fr_1.15fr]">
         <label className="grid gap-2 text-sm font-medium">
           Package name
@@ -97,7 +99,7 @@ export function CatalogFilters({
         >
           <Search aria-hidden="true" /> Apply filters
         </Button>
-        <Link href="/packages" className={buttonVariants({ variant: "ghost" })}>
+        <Link href={action} className={buttonVariants({ variant: "ghost" })}>
           Clear filters
         </Link>
       </div>

@@ -27,13 +27,13 @@ export function PublicPackageCard({
           className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
         />
       </div>
-      <p className="mt-4 text-sm font-medium text-[var(--accent-ink)]">
+      <p className="mt-4 text-sm font-medium text-[var(--accent-ink,var(--foreground))]">
         {category}
       </p>
-      <Heading className="display mt-1 text-2xl leading-tight wrap-anywhere">
+      <Heading className="display font-serif font-semibold mt-1 text-2xl leading-tight wrap-anywhere">
         {item.name}
       </Heading>
-      <p className="mt-2 mb-5 line-clamp-2 text-sm leading-6 wrap-anywhere text-[var(--muted-ink)]">
+      <p className="mt-2 mb-5 line-clamp-2 text-sm leading-6 wrap-anywhere text-[var(--muted-ink,var(--muted-foreground))]">
         {item.description}
       </p>
       <div className="mt-auto space-y-4 border-t border-current/15 pt-4">

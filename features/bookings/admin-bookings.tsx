@@ -30,7 +30,7 @@ const bookingStatuses = [
 ]
 const paymentStatuses = ["PENDING", "PAID", "FAILED", "REFUNDED"]
 
-export function AdminBookings() {
+export function AdminBookings({ managerId }: { managerId?: string }) {
   const [query, setQuery] = useState("")
   const [attempt, setAttempt] = useState(0)
   const [rows, setRows] = useState<AdminBooking[] | null>(null)
@@ -40,11 +40,13 @@ export function AdminBookings() {
 
   useEffect(() => {
     const controller = new AbortController()
-    bookingApi.listForAdmin(query, controller.signal).then(
+    const params = new URLSearchParams(query)
+    if (managerId) params.set("managerId", managerId)
+    bookingApi.listForAdmin(params.toString(), controller.signal).then(
       (bookings) => {
         if (controller.signal.aborted) return
         setRows(bookings)
-        if (!query) {
+        if (!query && !managerId) {
           const options = new Map(
             bookings.map(({ managerId, managerName }) => [
               managerId,
@@ -62,7 +64,7 @@ export function AdminBookings() {
       }
     )
     return () => controller.abort()
-  }, [query, attempt])
+  }, [query, attempt, managerId])
 
   function load(nextQuery: string) {
     setRows(null)
@@ -99,7 +101,7 @@ export function AdminBookings() {
         id="admin-bookings-heading"
         className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl"
       >
-        Bookings
+        {managerId ? "Manager bookings" : "Bookings"}
       </h1>
       <form
         aria-label="Booking filters"
@@ -116,17 +118,19 @@ export function AdminBookings() {
             placeholder="Search by name"
           />
         </label>
-        <label className="grid gap-2 text-sm font-medium">
-          Manager
-          <NativeSelect name="managerId" className="w-full">
-            <NativeSelectOption value="">All managers</NativeSelectOption>
-            {managers.map(([id, name]) => (
-              <NativeSelectOption key={id} value={id}>
-                {name}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
-        </label>
+        {!managerId && (
+          <label className="grid gap-2 text-sm font-medium">
+            Manager
+            <NativeSelect name="managerId" className="w-full">
+              <NativeSelectOption value="">All managers</NativeSelectOption>
+              {managers.map(([id, name]) => (
+                <NativeSelectOption key={id} value={id}>
+                  {name}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          </label>
+        )}
         <label className="grid min-w-0 gap-2 text-sm font-medium">
           Event date (Dhaka)
           <Input type="date" name="eventDate" />
@@ -185,7 +189,7 @@ export function AdminBookings() {
         <p className="border-t py-5 text-sm text-muted-foreground">
           {query
             ? "No bookings match these filters."
-            : "There are no bookings yet."}
+            : managerId ? "This manager has no bookings." : "There are no bookings yet."}
         </p>
       ) : (
         <div className="rounded-lg border">

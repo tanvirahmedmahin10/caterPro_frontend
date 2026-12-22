@@ -72,6 +72,13 @@ export const bookingApi = {
     return requestAuthenticatedData<CustomerBooking[]>(bookingPath, { signal })
   },
 
+  detail(id: string, signal: AbortSignal) {
+    return requestAuthenticatedData<CustomerBooking>(
+      `${bookingPath}/${encodeURIComponent(id)}`,
+      { signal }
+    )
+  },
+
   startCheckout(id: string) {
     return requestAuthenticatedData<{ checkoutUrl: string }>(
       `${bookingPath}/${encodeURIComponent(id)}/payments`,

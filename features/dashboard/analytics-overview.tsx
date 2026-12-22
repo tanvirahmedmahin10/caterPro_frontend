@@ -89,7 +89,12 @@ function RecentBookings({
               {bookings.map((booking) => (
                 <TableRow key={booking._id}>
                   <TableCell className="max-w-56 font-medium wrap-anywhere whitespace-normal">
-                    {booking.packageName}
+                    <Link
+                      href={`/dashboard/customer/bookings/${booking._id}`}
+                      className="underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
+                    >
+                      {booking.packageName}
+                    </Link>
                   </TableCell>
                   <TableCell>{formatBookingDate(booking.eventDate)}</TableCell>
                   <TableCell>

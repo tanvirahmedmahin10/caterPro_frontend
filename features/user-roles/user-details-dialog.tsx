@@ -1,8 +1,9 @@
 "use client"
 
+import Link from "next/link"
 import { useState, type FormEvent } from "react"
 import toast from "react-hot-toast"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -143,6 +144,22 @@ export function UserDetailsDialog({
               Save role
             </Button>
           </form>
+        )}
+        {user.role === "MANAGER" && (
+          <div className="flex flex-wrap gap-2 border-t pt-4">
+            <Link
+              href={{ pathname: "/dashboard/admin/packages", query: { managerId: user.id } }}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              View packages
+            </Link>
+            <Link
+              href={{ pathname: "/dashboard/admin/bookings", query: { managerId: user.id } }}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              View bookings
+            </Link>
+          </div>
         )}
         {user.role === "MANAGER" && (
           <div className="space-y-3 border-t pt-4">
