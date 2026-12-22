@@ -269,6 +269,14 @@ export async function AnalyticsOverview({
         label: "Total revenue received",
         value: formatPackagePrice(data.totalRevenueReceived),
       },
+      ...(role === "MANAGER" && "successfulTransactions" in data
+        ? [
+            {
+              label: "Successful transactions",
+              value: data.successfulTransactions,
+            },
+          ]
+        : []),
       {
         label: "Completed awaiting payment",
         value: data.completedAwaitingPayment,

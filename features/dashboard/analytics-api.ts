@@ -33,7 +33,10 @@ export type BusinessAnalytics = AnalyticsTotals & {
   }[]
 }
 
-export type ManagerAnalytics = BusinessAnalytics & { confirmedBookings: number }
+export type ManagerAnalytics = BusinessAnalytics & {
+  confirmedBookings: number
+  successfulTransactions: number
+}
 
 export type AdminAnalytics = BusinessAnalytics & {
   totalCustomers: number
