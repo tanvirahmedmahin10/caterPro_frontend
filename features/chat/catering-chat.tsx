@@ -87,7 +87,7 @@ export function CateringChat({ role }: { role: DashboardRole }) {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {role === "CUSTOMER"
-                  ? "Tell us about your event, or ask for your latest booking reference or payment transaction ID."
+                  ? "For package suggestions, share your event type, guest count, budget in BDT, and any food or service preferences. You can also ask about your latest booking or payment."
                   : "Ask for the latest verified payment transaction ID for bookings you can access."}
               </p>
             </div>
