@@ -7,6 +7,7 @@ import toast from "react-hot-toast"
 import {
   CalendarDays,
   ClipboardList,
+  CreditCard,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -78,7 +79,14 @@ export function DashboardNav({
       Icon: CalendarDays,
     })
   }
-  links.push({ href: `${href}/chat`, label: "Assistant", Icon: MessageCircle })
+  links.push(
+    {
+      href: `${href}/${role === "ADMIN" ? "transactions" : "payments"}`,
+      label: role === "ADMIN" ? "Transactions" : "Payments",
+      Icon: CreditCard,
+    },
+    { href: `${href}/chat`, label: "Assistant", Icon: MessageCircle }
+  )
   if (role === "MANAGER" || role === "CUSTOMER") {
     links.push({ href: `${href}/profile`, label: "Profile", Icon: UserRound })
   }
