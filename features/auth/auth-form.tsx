@@ -7,6 +7,7 @@ import toast from "react-hot-toast"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { authClient, authServerURL } from "@/lib/auth-client"
+import { FcGoogle } from "react-icons/fc"
 
 const photoUploadErrors: Partial<Record<number, string>> = {
   400: "Choose a valid JPEG or PNG photo.",
@@ -21,14 +22,23 @@ const photoUploadErrors: Partial<Record<number, string>> = {
 export function AuthForm({
   mode,
   returnTo = "/dashboard",
+  googleError,
 }: {
   mode: "login" | "register"
   returnTo?: string
+  googleError?: "account_not_linked" | "failed"
 }) {
   const registering = mode === "register"
   const router = useRouter()
-  const [error, setError] = useState("")
+  const [error, setError] = useState(
+    googleError === "account_not_linked"
+      ? "This Google email already has a CaterPro account. Log in with your email and password."
+      : googleError === "failed"
+        ? "Couldn’t sign in with Google. Try again or log in with your email and password."
+        : ""
+  )
   const [pending, setPending] = useState(false)
+  const [googlePending, setGooglePending] = useState(false)
   const [accountCreated, setAccountCreated] = useState(false)
 
   function reportError(message: string) {
@@ -36,9 +46,31 @@ export function AuthForm({
     toast.error(message)
   }
 
+  async function signInWithGoogle() {
+    if (pending || googlePending || accountCreated) return
+    setError("")
+    setGooglePending(true)
+    const { origin } = window.location
+    const errorURL = new URL("/login", origin)
+    errorURL.searchParams.set("google", "failed")
+    if (returnTo !== "/dashboard") errorURL.searchParams.set("next", returnTo)
+    try {
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: new URL(returnTo, origin).href,
+        errorCallbackURL: errorURL.href,
+      })
+      if (!result.error) return
+      reportError("Couldn’t start Google sign-in. Please try again.")
+    } catch {
+      reportError("Couldn’t connect. Please try again.")
+    }
+    setGooglePending(false)
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (pending) return
+    if (pending || googlePending) return
     const fields = new FormData(event.currentTarget)
     const email = String(fields.get("email") ?? "").trim()
     const password = String(fields.get("password") ?? "")
@@ -222,7 +254,7 @@ export function AuthForm({
       )}
       <Button
         type="submit"
-        disabled={pending}
+        disabled={pending || googlePending}
         className="h-11 w-full bg-[#056047] text-white hover:bg-[#064834]"
       >
         {accountCreated
@@ -245,9 +277,16 @@ export function AuthForm({
           Continue without a photo
         </Link>
       )}
-      <Button variant="outline" type="button" disabled className="h-11 w-full">
-        Continue with Google · Coming soon
-      </Button>
+      <Button
+  variant="outline"
+  type="button"
+  disabled={pending || googlePending || accountCreated}
+  onClick={signInWithGoogle}
+  className="h-11 w-full gap-2"
+>
+  <FcGoogle className="size-5" />
+  {googlePending ? "Connecting to Google…" : "Continue with Google"}
+</Button>
       <p className="text-center text-sm text-muted-foreground">
         {registering ? "Already have an account?" : "New to CaterPro?"}{" "}
         <Link
