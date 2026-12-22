@@ -9,6 +9,13 @@ export type CustomerAnalytics = AnalyticsTotals & {
   pendingRequests: number
   confirmedBookings: number
   totalAmountPaid: number
+  bookingNotifications?: {
+    _id: string
+    eventName: string
+    status: "CONFIRMED" | "REJECTED"
+    updatedAt: string
+    note?: string
+  }[]
   recentBookings: {
     _id: string
     bookingId: string

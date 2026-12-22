@@ -6,6 +6,10 @@ import {
   CalendarCheck,
   ClipboardList,
   CookingPot,
+  CreditCard,
+  ReceiptText,
+  ShieldCheck,
+  Utensils,
 } from "lucide-react"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
@@ -39,6 +43,34 @@ const steps = [
   },
 ]
 
+const benefits = [
+  {
+    icon: ShieldCheck,
+    title: "Verified catering partners",
+    text: "Only caterers approved by CaterPro can publish packages.",
+  },
+  {
+    icon: Utensils,
+    title: "Flexible catering packages",
+    text: "Choose menus for your occasion and share dietary or service requests when you book.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Transparent pricing",
+    text: "See the fixed price per guest and your total before requesting a booking.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Easy booking management",
+    text: "Track your caterer’s decision and event progress from your dashboard.",
+  },
+  {
+    icon: CreditCard,
+    title: "Secure online payments",
+    text: "Pay through SSLCommerz when the caterer has completed your event.",
+  },
+]
+
 export default function Page() {
   return (
     <div id="home">
@@ -67,8 +99,38 @@ export default function Page() {
           </div>
         </section>
         <section
+          aria-labelledby="benefits-heading"
+          className="border-y border-current/10 bg-[var(--wash)] py-14 md:py-20"
+        >
+          <div className="frame grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-14">
+            <h2 id="benefits-heading" className="section-title">
+              Why choose CaterPro?
+            </h2>
+            <ul className="grid gap-x-8 sm:grid-cols-2">
+              {benefits.map(({ icon: Icon, title, text }) => (
+                <li
+                  key={title}
+                  className="flex gap-3 border-t border-current/15 py-4"
+                >
+                  <Icon
+                    className="mt-1 shrink-0 text-[var(--accent-ink)]"
+                    size={20}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h3 className="font-semibold">{title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[var(--muted-ink)]">
+                      {text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <section
           id="about"
-          className="frame grid items-center gap-9 border-t border-current/10 py-16 md:grid-cols-2 md:gap-16 md:py-24"
+          className="frame grid items-center gap-9 py-16 md:grid-cols-2 md:gap-16 md:py-24"
         >
           <Image
             src="/banquet.jpg"

@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import Image from "next/image"
+import { HeroPhoto } from "./hero-photo"
 import { ArrowRight } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 
@@ -52,19 +52,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <figure className="relative aspect-[1.43] overflow-hidden rounded-2xl md:aspect-auto md:min-h-[325px] md:self-stretch lg:min-h-[clamp(335px,28vw,390px)]">
-          <Image
-            src="/reception.jpg"
-            alt="A long reception table set with glassware and fresh flowers"
-            fill
-            priority
-            sizes="(max-width:767px) 90vw, (max-width:1280px) 45vw, 560px"
-            className="object-cover"
-          />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-slate-950/80 to-transparent px-6 pt-16 pb-5 text-sm font-medium text-white">
-            Pay only after your event
-          </figcaption>
-        </figure>
+        <HeroPhoto />
       </div>
       <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-current/10 pt-8 md:grid-cols-4">
         {highlights.map(([title, description]) => (

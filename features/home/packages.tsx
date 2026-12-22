@@ -8,10 +8,10 @@ import {
 } from "@/features/packages/public-package-api"
 import { PublicPackageCard } from "@/features/packages/public-package-card"
 
-async function LatestPackages() {
+async function FeaturedPackages() {
   const [packages, categories] = await Promise.all([
     listPublicPackages(
-      new URLSearchParams({ sort: "newest", limit: "6" })
+      new URLSearchParams({ isFeatured: "true", sort: "newest", limit: "6" })
     ).catch(() => null),
     listPublicCategories().catch(() => []),
   ])
@@ -25,7 +25,7 @@ async function LatestPackages() {
   }
   if (!packages.data.length) {
     return (
-      <p className="mt-6 text-sm">No catering packages are available yet.</p>
+      <p className="mt-6 text-sm">No packages are featured right now. Browse all packages to see what’s available.</p>
     )
   }
 
@@ -66,7 +66,7 @@ export function Packages() {
           </p>
         }
       >
-        <LatestPackages />
+        <FeaturedPackages />
       </Suspense>
     </section>
   )

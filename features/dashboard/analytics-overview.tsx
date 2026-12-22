@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Bell, CircleCheck, CircleX } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -55,6 +56,56 @@ function Metrics({
         </Card>
       ))}
     </div>
+  )
+}
+
+function BookingNotifications({
+  notifications = [],
+}: {
+  notifications: CustomerAnalytics["bookingNotifications"]
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold">
+          <Bell size={20} aria-hidden="true" /> Booking notifications
+        </h2>
+      </CardHeader>
+      <CardContent>
+        {notifications.length ? (
+          <ul className="divide-y">
+            {notifications.map(({ _id, eventName, status, updatedAt, note }) => {
+              const accepted = status === "CONFIRMED"
+              const Icon = accepted ? CircleCheck : CircleX
+
+              return (
+                <li key={`${_id}-${status}`} className="flex gap-3 py-3 first:pt-0 last:pb-0">
+                  <Icon
+                    size={18}
+                    aria-hidden="true"
+                    className={accepted ? "mt-0.5 shrink-0 text-emerald-700 dark:text-emerald-300" : "mt-0.5 shrink-0 text-destructive"}
+                  />
+                  <div className="min-w-0 space-y-1 text-sm">
+                    <p className="font-medium wrap-anywhere">
+                      {accepted ? "Booking accepted" : "Booking rejected"} · {eventName}
+                    </p>
+                    <p className="text-muted-foreground">{formatBookingDate(updatedAt)} (Dhaka)</p>
+                    {note && <p className="wrap-anywhere whitespace-pre-line">{note}</p>}
+                    <Link href={`/dashboard/customer/bookings/${_id}`} className="underline underline-offset-4">
+                      <span>View booking<span className="sr-only"> for {eventName}</span></span>
+                    </Link>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            You’ll see a notification here when a caterer accepts or rejects your request.
+          </p>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 
@@ -229,6 +280,7 @@ export async function AnalyticsOverview({
   if (role === "CUSTOMER" && data && "recentBookings" in data) {
     return (
       <div className="space-y-5">
+        <BookingNotifications notifications={data.bookingNotifications} />
         <Metrics
           items={[
             { label: "Total bookings", value: data.totalBookings },

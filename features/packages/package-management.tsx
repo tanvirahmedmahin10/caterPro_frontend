@@ -299,7 +299,7 @@ export function PackageManagement({
         <div className="rounded-lg border">
           <Table
             aria-label={isAdmin ? "Catering packages" : "Your packages"}
-            className={isAdmin ? "min-w-[48rem]" : "min-w-[43rem]"}
+            className={isAdmin ? "min-w-[56rem]" : "min-w-[43rem]"}
           >
             <TableHeader className="bg-muted/40">
               <TableRow>
@@ -327,7 +327,10 @@ export function PackageManagement({
                 return (
                   <TableRow key={item._id}>
                     <TableCell className="min-w-32 pl-4 font-medium wrap-anywhere whitespace-normal">
-                      {item.name}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span>{item.name}</span>
+                        {isAdmin && item.isFeatured && <Badge variant="outline">Featured</Badge>}
+                      </div>
                     </TableCell>
                     <TableCell>
                       {formatPackagePrice(item.pricePerPerson)}
@@ -380,6 +383,21 @@ export function PackageManagement({
                         >
                           {toggleLabel}
                         </Button>
+                        {isAdmin && (
+                          <Button
+                            variant="ghost"
+                            disabled={pending}
+                            aria-label={`${item.isFeatured ? "Unfeature" : "Feature"} ${item.name}`}
+                            onClick={() =>
+                              void mutate(
+                                () => packageApi.update(item._id, { isFeatured: !item.isFeatured }),
+                                item.isFeatured ? "Package removed from featured." : "Package featured."
+                              )
+                            }
+                          >
+                            {item.isFeatured ? "Unfeature" : "Feature"}
+                          </Button>
+                        )}
                         <Button
                           variant="ghost"
                           disabled={pending}

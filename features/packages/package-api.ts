@@ -59,7 +59,7 @@ export const packageApi = {
     })
   },
 
-  update(id: string, input: Partial<PackageInput & { isVisible: boolean }>) {
+  update(id: string, input: Partial<PackageInput & { isVisible: boolean; isFeatured: boolean }>) {
     return requestAuthenticatedData<ManagedPackage>(
       `${packagesPath}/${encodeURIComponent(id)}`,
       {
