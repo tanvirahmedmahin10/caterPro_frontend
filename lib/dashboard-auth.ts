@@ -15,6 +15,7 @@ type DashboardSession =
   | {
       status: "verified"
       name: string
+      image?: string
       role: DashboardRole
       request: (path: string) => Promise<Response>
     }
@@ -57,14 +58,14 @@ export async function verifyDashboardSession(): Promise<DashboardSession> {
     if (response.status === 403) return { status: "denied" }
     if (!response.ok) return { status: "unavailable" }
 
-    const result: { data?: { name?: unknown; role?: unknown } } | null =
+    const result: { data?: { name?: unknown; role?: unknown; image?: unknown } } | null =
       await response.json()
-    const { name, role } = result?.data ?? {}
+    const { name, role, image } = result?.data ?? {}
     if (role !== "ADMIN" && role !== "MANAGER" && role !== "CUSTOMER") {
       return { status: "denied" }
     }
     if (typeof name !== "string") return { status: "unavailable" }
-    return { status: "verified", name, role, request }
+    return { status: "verified", name, role, image: typeof image === "string" ? image : undefined, request }
   } catch {
     return { status: "unavailable" }
   }

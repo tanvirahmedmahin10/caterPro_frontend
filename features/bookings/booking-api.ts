@@ -30,6 +30,7 @@ export type CustomerBooking = BookingRequest & {
   bookingStatus: string
   paymentStatus: string
   paymentRecordMissing?: boolean
+  moderationHeld?: boolean
   hasReview?: boolean
   statusHistory?: { status: string; updatedAt: string; note?: string }[]
 }
@@ -49,11 +50,13 @@ export type AdminBooking = ManagerBooking & {
   managerId: string
   managerName?: string
   issues?: BookingIssue[]
+  moderationHistory?: { _id: string; action: "HOLD" | "RELEASE"; note: string; recordedAt: string }[]
 }
 
 type BookingIssueChange =
   | { action: "REPORT"; note: string }
   | { action: "RESOLVE"; issueId: string; note: string }
+  | { action: "HOLD" | "RELEASE"; note: string }
 
 export type ManagerBookingStatus =
   "CONFIRMED" | "REJECTED" | "PREPARATION" | "IN_PROGRESS" | "COMPLETED"

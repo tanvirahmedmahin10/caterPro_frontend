@@ -223,6 +223,7 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                       <Badge variant="secondary">
                         {formatBookingStatus(booking.bookingStatus)}
                       </Badge>
+                      {booking.moderationHeld && <Badge variant="outline" className="ml-1">On hold</Badge>}
                     </TableCell>
                     <TableCell className="pr-4">
                       <div className="flex justify-end gap-1">
@@ -236,7 +237,7 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                         >
                           View
                         </Button>
-                        {actions.map((action) => (
+                        {!booking.moderationHeld && actions.map((action) => (
                           <Button
                             key={action.status}
                             variant={

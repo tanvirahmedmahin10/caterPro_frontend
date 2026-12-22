@@ -84,11 +84,14 @@ export function AdminBookings({ managerId }: { managerId?: string }) {
   }
 
   function updateBooking(updated: AdminBooking) {
+    const holdFilter = new URLSearchParams(query).get("moderationHeld")
+    const matchesHoldFilter = holdFilter === null || (holdFilter === "true") === Boolean(updated.moderationHeld)
     setRows(
       (bookings) =>
-        bookings?.map((booking) =>
-          booking._id === updated._id ? { ...booking, ...updated } : booking
-        ) ?? null
+        bookings?.flatMap((booking) => {
+          if (booking._id !== updated._id) return [booking]
+          return matchesHoldFilter ? [{ ...booking, ...updated }] : []
+        }) ?? null
     )
     setSelected((booking) =>
       booking?._id === updated._id ? { ...booking, ...updated } : booking
@@ -161,6 +164,14 @@ export function AdminBookings({ managerId }: { managerId?: string }) {
             ))}
           </NativeSelect>
         </label>
+        <label className="grid gap-2 text-sm font-medium">
+          Moderation
+          <NativeSelect name="moderationHeld" className="w-full">
+            <NativeSelectOption value="">All bookings</NativeSelectOption>
+            <NativeSelectOption value="true">On hold</NativeSelectOption>
+            <NativeSelectOption value="false">No hold</NativeSelectOption>
+          </NativeSelect>
+        </label>
         <div className="flex items-end gap-2">
           <Button type="submit">Apply filters</Button>
           <Button type="reset" variant="outline">
@@ -230,6 +241,7 @@ export function AdminBookings({ managerId }: { managerId?: string }) {
                     <Badge variant="secondary">
                       {formatBookingStatus(booking.bookingStatus)}
                     </Badge>
+                      {booking.moderationHeld && <Badge variant="outline" className="ml-1">On hold</Badge>}
                   </TableCell>
                   <TableCell>
                     <Badge variant="outline">

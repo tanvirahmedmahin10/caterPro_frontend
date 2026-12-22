@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { Suspense } from "react"
+import { AccountMenu } from "@/components/layout/account-menu"
 import { Brand } from "@/components/layout/brand"
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -77,7 +78,7 @@ export async function DashboardPage({
               {dashboardTitles[session.role]}
             </p>
           </div>
-          <DashboardSignOut />
+          <AccountMenu account={{ name: session.name, image: session.image, role: session.role }} inDashboard />
         </header>
         <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
           {children ?? (

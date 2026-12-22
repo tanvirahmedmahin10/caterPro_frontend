@@ -80,6 +80,9 @@ export function BookingDetails({
 
   return (
     <div className="space-y-4">
+      {booking.moderationHeld && (
+        <p className="rounded-md border bg-muted p-3 text-sm">This booking is on hold for admin review.</p>
+      )}
       <Image
         src={item.image}
         alt=""

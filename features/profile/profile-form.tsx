@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
+import { useRouter } from "next/navigation"
 import toast from "react-hot-toast"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -22,6 +23,7 @@ function validImageUrl(value: string) {
 }
 
 export function ProfileForm({ role }: { role: "CUSTOMER" | "MANAGER" }) {
+  const router = useRouter()
   const isManager = role === "MANAGER"
   const [profile, setProfile] = useState<Profile | null>(null)
   const [attempt, setAttempt] = useState(0)
@@ -96,6 +98,7 @@ export function ProfileForm({ role }: { role: "CUSTOMER" | "MANAGER" }) {
     try {
       setProfile(await profileApi.update(changes))
       setVersion((current) => current + 1)
+      router.refresh()
       toast.success("Profile updated.")
     } catch (error) {
       showError(
