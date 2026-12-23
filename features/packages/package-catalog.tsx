@@ -131,6 +131,7 @@ export async function PackageCatalog({
             categories={categories}
             error={filterError}
             action={basePath}
+            page={page}
           />
         </div>
       </section>

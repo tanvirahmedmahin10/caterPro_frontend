@@ -11,11 +11,13 @@ export function CatalogFilters({
   categories,
   error,
   action = "/packages",
+  page,
 }: {
   filters: URLSearchParams
   categories: CategoryOption[]
   error?: string
   action?: string
+  page: number
 }) {
   return (
     <Form action={action} className="filter-controls @container space-y-5" aria-label="Package filters">
@@ -105,12 +107,15 @@ export function CatalogFilters({
         <Button type="submit">
           <Search aria-hidden="true" /> Apply filters
         </Button>
-        <Link
-          href={action}
-          className={buttonVariants({ variant: "outline" })}
-        >
-          Clear filters
-        </Link>
+        {filters.size || page > 1 ? (
+          <Link href={action} className={buttonVariants({ variant: "outline" })}>
+            Clear filters
+          </Link>
+        ) : (
+          <Button type="reset" variant="outline">
+            Clear filters
+          </Button>
+        )}
       </div>
     </Form>
   )
