@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { CircleAlert, CircleCheck, CircleX } from "lucide-react"
 import { Brand } from "@/components/layout/brand"
 import { buttonVariants } from "@/components/ui/button"
+import { verifyDashboardSession } from "@/lib/dashboard-auth"
 import { PaymentToast } from "./payment-toast"
 
 export const metadata = { title: "Checkout Result | CaterPro" }
@@ -36,12 +37,31 @@ const results = {
   },
 }
 
+async function isVerifiedPayment(id: string | string[] | undefined) {
+  if (typeof id !== "string" || !/^[a-f0-9]{24}$/.test(id)) return false
+  const session = await verifyDashboardSession()
+  if (session.status !== "verified" || session.role !== "CUSTOMER") return false
+  try {
+    const response = await session.request(`/api/v1/payments/${id}`)
+    if (!response.ok) return false
+    const { data } = await response.json()
+    return data?._id === id && data.status === "PAID" && data.verified === true
+  } catch {
+    return false
+  }
+}
+
 export default async function PaymentResultPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ result: string }>
+  searchParams: Promise<{ paymentId?: string | string[] }>
 }) {
-  const { result } = await params
+  const { result: requested } = await params
+  const result = requested === "success" && !(await isVerifiedPayment((await searchParams).paymentId))
+    ? "pending"
+    : requested
   if (result !== "success" && result !== "pending" && result !== "failed" && result !== "cancelled")
     notFound()
 
