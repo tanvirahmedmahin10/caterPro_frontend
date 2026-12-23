@@ -26,6 +26,9 @@ const monthFormatter = new Intl.DateTimeFormat("en-BD", {
 })
 const compactAmount = new Intl.NumberFormat("en-BD", { notation: "compact" })
 const axisTick = { style: { fill: "var(--muted-foreground)" } }
+const numericAxisTick = {
+  style: { ...axisTick.style, fontFamily: "var(--font-jetbrains-mono)" },
+}
 
 function formatMonth(month: string) {
   const date = new Date(`${month}-01T00:00:00Z`)
@@ -51,7 +54,7 @@ export function RevenueChart({
         />
         <YAxis
           width={44}
-          tick={axisTick}
+          tick={numericAxisTick}
           tickLine={false}
           axisLine={false}
           allowDecimals={false}
@@ -62,7 +65,9 @@ export function RevenueChart({
             <ChartTooltipContent
               labelFormatter={(month) => formatMonth(String(month))}
               formatter={(amount) => (
-                <span>Revenue {formatPackagePrice(Number(amount))}</span>
+                <span>
+                  Revenue <span className="font-mono">{formatPackagePrice(Number(amount))}</span>
+                </span>
               )}
             />
           }
@@ -95,7 +100,7 @@ export function BookingStatusChart({
         <CartesianGrid horizontal={false} />
         <XAxis
           type="number"
-          tick={axisTick}
+          tick={numericAxisTick}
           allowDecimals={false}
           tickLine={false}
           axisLine={false}

@@ -110,9 +110,9 @@ export function PackageDetailsDialog({
                 )?.name ?? "Category unavailable"}
               </dd>
               <dt className="text-muted-foreground">Price per person</dt>
-              <dd>{formatPackagePrice(details.pricePerPerson)}</dd>
+              <dd className="font-mono">{formatPackagePrice(details.pricePerPerson)}</dd>
               <dt className="text-muted-foreground">Minimum guests</dt>
-              <dd>{details.minimumGuestCount}</dd>
+              <dd className="font-mono">{details.minimumGuestCount}</dd>
               <dt className="text-muted-foreground">Availability</dt>
               <dd>{details.isAvailable ? "Available" : "Unavailable"}</dd>
               <dt className="text-muted-foreground">Visibility</dt>

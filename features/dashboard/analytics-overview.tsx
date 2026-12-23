@@ -46,7 +46,7 @@ function Metrics({
               <dt className="text-sm leading-snug text-muted-foreground">
                 {label}
               </dt>
-              <dd className="text-2xl leading-tight font-semibold wrap-anywhere tabular-nums">
+              <dd className="font-mono text-2xl leading-tight font-semibold wrap-anywhere tabular-nums">
                 {typeof value === "number"
                   ? countFormatter.format(value)
                   : value}
@@ -205,7 +205,7 @@ function BookingCounts({
                   <TableCell className="font-medium wrap-anywhere whitespace-normal">
                     {name}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-right font-mono tabular-nums">
                     {countFormatter.format(count)}
                   </TableCell>
                 </TableRow>

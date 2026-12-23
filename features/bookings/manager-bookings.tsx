@@ -211,8 +211,8 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                     <TableCell className="max-w-44 min-w-24 wrap-anywhere whitespace-normal">
                       {booking.eventLocation}
                     </TableCell>
-                    <TableCell>{booking.guestCount}</TableCell>
-                    <TableCell>
+                    <TableCell className="font-mono">{booking.guestCount}</TableCell>
+                    <TableCell className="font-mono">
                       {formatPackagePrice(booking.totalAmount)}
                     </TableCell>
                     <TableCell>

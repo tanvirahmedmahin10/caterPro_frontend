@@ -57,7 +57,7 @@ export function CustomerBookingDetail({ id }: { id: string }) {
         </h1>
         {booking && (
           <p className="text-sm wrap-anywhere text-muted-foreground">
-            Booking {booking.bookingId}
+            Booking <span className="font-mono">{booking.bookingId}</span>
           </p>
         )}
       </header>

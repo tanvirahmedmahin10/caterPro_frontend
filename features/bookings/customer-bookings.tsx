@@ -108,15 +108,15 @@ export function CustomerBookings() {
             <TableBody>
               {bookings.map((booking) => (
                 <TableRow key={booking._id}>
-                  <TableCell className="max-w-40 text-xs font-medium wrap-anywhere whitespace-normal">
+                  <TableCell className="max-w-40 font-mono text-xs font-medium wrap-anywhere whitespace-normal">
                     {booking.bookingId}
                   </TableCell>
                   <TableCell className="min-w-32 wrap-anywhere whitespace-normal">
                     {booking.packageSnapshot.name}
                   </TableCell>
                   <TableCell>{formatBookingDate(booking.eventDate)}</TableCell>
-                  <TableCell>{booking.guestCount}</TableCell>
-                  <TableCell>
+                  <TableCell className="font-mono">{booking.guestCount}</TableCell>
+                  <TableCell className="font-mono">
                     {formatPackagePrice(booking.totalAmount)}
                   </TableCell>
                   <TableCell>

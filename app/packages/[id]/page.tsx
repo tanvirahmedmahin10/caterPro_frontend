@@ -61,7 +61,7 @@ export default async function PackageDetailsPage({
               <dt className="text-sm text-[var(--muted-ink)]">
                 Price per person
               </dt>
-              <dd className="text-xl font-semibold">
+              <dd className="font-mono text-xl font-semibold">
                 {formatPackagePrice(item.pricePerPerson)}
               </dd>
             </div>
@@ -69,7 +69,7 @@ export default async function PackageDetailsPage({
               <dt className="text-sm text-[var(--muted-ink)]">
                 Minimum guests
               </dt>
-              <dd className="text-xl font-semibold">
+              <dd className="font-mono text-xl font-semibold">
                 {item.minimumGuestCount}
               </dd>
             </div>

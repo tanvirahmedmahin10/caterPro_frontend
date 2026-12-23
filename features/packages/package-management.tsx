@@ -328,10 +328,10 @@ export function PackageManagement({
                         {isAdmin && item.isFeatured && <Badge variant="outline">Featured</Badge>}
                       </div>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="font-mono">
                       {formatPackagePrice(item.pricePerPerson)}
                     </TableCell>
-                    <TableCell>{item.minimumGuestCount}</TableCell>
+                    <TableCell className="font-mono">{item.minimumGuestCount}</TableCell>
                     <TableCell>
                       <Badge
                         variant={item.isAvailable ? "secondary" : "outline"}

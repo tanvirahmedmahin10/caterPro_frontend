@@ -39,13 +39,14 @@ export function PublicPackageCard({
       <div className="mt-auto space-y-4 border-t border-current/15 pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <span>
-            <strong className="text-lg">
+            <strong className="font-mono text-lg">
               {formatPackagePrice(item.pricePerPerson)}
             </strong>{" "}
             / person
           </span>
           <span className="flex items-center gap-2">
-            <Users size={16} aria-hidden="true" /> Min. {item.minimumGuestCount}{" "}
+            <Users size={16} aria-hidden="true" /> Min.{" "}
+            <span className="font-mono">{item.minimumGuestCount}</span>{" "}
             guests
           </span>
         </div>

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import * as motion from "motion/react-client"
 import { Suspense } from "react"
 import {
   ArrowUpRight,
@@ -87,7 +88,16 @@ export default function Page() {
             <div className="mt-10 grid gap-8 md:grid-cols-3">
               {steps.map(({ icon: Icon, title, text }, i) => (
                 <div key={title}>
-                  <Icon size={32} strokeWidth={1.5} />
+                  <motion.span
+                    aria-hidden="true"
+                    className="inline-flex motion-reduce:transform-none!"
+                    initial={{ y: 7 }}
+                    whileInView={{ y: 0 }}
+                    viewport={{ once: true, amount: 0.75 }}
+                    transition={{ duration: 0.3, delay: i * 0.07, ease: "easeOut" }}
+                  >
+                    <Icon size={32} strokeWidth={1.5} />
+                  </motion.span>
                   <h3 className="display mt-5 text-2xl">
                     <span className="mr-3 text-lg opacity-70">0{i + 1}</span>
                     {title}

@@ -6,9 +6,14 @@ import { buttonVariants } from "@/components/ui/button"
 const highlights = [
   ["Full menus", "See every dish included"],
   ["Fixed prices", "One rate per guest"],
-  ["৳0 deposit", "No advance payment"],
+  [
+    <>
+      <span className="font-mono">৳0</span> deposit
+    </>,
+    "No advance payment",
+  ],
   ["3 steps", "From menu to event"],
-]
+] as const
 
 export function Hero() {
   return (
@@ -39,7 +44,11 @@ export function Hero() {
                 "h-11 bg-[#056047] px-4 text-white hover:bg-[#064834] max-[370px]:w-full"
               )}
             >
-              Explore menus <ArrowRight />
+              Explore menus
+              <ArrowRight
+                aria-hidden="true"
+                className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/button:translate-x-0.5 motion-safe:group-focus-visible/button:translate-x-0.5"
+              />
             </a>
             <a
               href="#partner"
@@ -56,7 +65,7 @@ export function Hero() {
       </div>
       <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-current/10 pt-8 md:grid-cols-4">
         {highlights.map(([title, description]) => (
-          <div key={title}>
+          <div key={description}>
             <dt className="text-lg font-semibold tracking-tight">{title}</dt>
             <dd className="mt-1 text-sm text-[var(--muted-ink)]">
               {description}

@@ -95,16 +95,16 @@ function PaymentDetails({
     return () => controller.abort()
   }, [id])
 
-  const fields = payment && [
-    ["Booking", payment.bookingReference ?? payment.bookingId],
+  const fields: (readonly [label: string, value: string, monospace?: boolean])[] | null = payment && [
+    ["Booking", payment.bookingReference ?? payment.bookingId, true],
     ["Package", payment.packageName ?? "Unavailable"],
     ...(role !== "CUSTOMER"
-      ? [["Customer", payment.customerName ?? "Unavailable"]]
+      ? ([["Customer", payment.customerName ?? "Unavailable"]] as const)
       : []),
     ...(role === "ADMIN"
-      ? [["Manager", payment.managerName ?? "Unavailable"]]
+      ? ([["Manager", payment.managerName ?? "Unavailable"]] as const)
       : []),
-    ["Amount", formatPackagePrice(payment.amount)],
+    ["Amount", formatPackagePrice(payment.amount), true],
     ["Status", formatBookingStatus(payment.status)],
     ["Provider", "SSLCommerz"],
     ["Payment method", payment.method ?? "Not recorded"],
@@ -121,7 +121,11 @@ function PaymentDetails({
         <DialogHeader>
           <DialogTitle>Payment details</DialogTitle>
           <DialogDescription className="wrap-anywhere">
-            {payment?.transactionId ?? "Transaction record"}
+            {payment ? (
+              <span className="font-mono">{payment.transactionId}</span>
+            ) : (
+              "Transaction record"
+            )}
           </DialogDescription>
         </DialogHeader>
         {error ? (
@@ -130,10 +134,12 @@ function PaymentDetails({
           </p>
         ) : fields ? (
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
-            {fields.map(([label, value]) => (
+            {fields.map(([label, value, monospace]) => (
               <div key={label} className="contents">
                 <dt className="text-muted-foreground">{label}</dt>
-                <dd className="wrap-anywhere">{value}</dd>
+                <dd className={monospace ? "font-mono wrap-anywhere" : "wrap-anywhere"}>
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -200,7 +206,7 @@ function AwaitingPayments({ role }: { role: "MANAGER" | "ADMIN" }) {
               <CardHeader>
                 <CardTitle>Total revenue received</CardTitle>
               </CardHeader>
-              <CardContent className="text-lg font-semibold">
+              <CardContent className="font-mono text-lg font-semibold">
                 {formatPackagePrice(result.totalReceived)}
               </CardContent>
             </Card>
@@ -208,7 +214,7 @@ function AwaitingPayments({ role }: { role: "MANAGER" | "ADMIN" }) {
               <CardHeader>
                 <CardTitle>Outstanding balance</CardTitle>
               </CardHeader>
-              <CardContent className="text-lg font-semibold">
+              <CardContent className="font-mono text-lg font-semibold">
                 {formatPackagePrice(result.totalAwaiting)}
               </CardContent>
             </Card>
@@ -232,7 +238,7 @@ function AwaitingPayments({ role }: { role: "MANAGER" | "ADMIN" }) {
                     <TableRow key={booking._id}>
                       <TableCell>
                         <p>{booking.packageName}</p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="font-mono text-xs text-muted-foreground">
                           {booking.bookingReference}
                         </p>
                       </TableCell>
@@ -245,7 +251,7 @@ function AwaitingPayments({ role }: { role: "MANAGER" | "ADMIN" }) {
                           ? formatBookingDate(booking.completedAt)
                           : "—"}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="font-mono">
                         {formatPackagePrice(booking.totalAmount)}
                       </TableCell>
                     </TableRow>
@@ -388,7 +394,7 @@ export function PaymentHistory({ role }: { role: DashboardRole }) {
                       </TableCell>
                       <TableCell>
                         <p>{payment.packageName ?? "Package unavailable"}</p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="font-mono text-xs text-muted-foreground">
                           {payment.bookingReference ?? payment.bookingId}
                         </p>
                       </TableCell>
@@ -398,7 +404,7 @@ export function PaymentHistory({ role }: { role: DashboardRole }) {
                       {role === "ADMIN" && (
                         <TableCell>{payment.managerName ?? "—"}</TableCell>
                       )}
-                      <TableCell>
+                      <TableCell className="font-mono">
                         {formatPackagePrice(payment.amount)}
                       </TableCell>
                       <TableCell>{payment.method ?? "Not recorded"}</TableCell>

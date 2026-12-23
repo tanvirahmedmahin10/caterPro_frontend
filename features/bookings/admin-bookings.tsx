@@ -230,7 +230,7 @@ export function AdminBookings({ managerId }: { managerId?: string }) {
                     {booking.packageSnapshot.name}
                   </TableCell>
                   <TableCell>{formatBookingDate(booking.eventDate)}</TableCell>
-                  <TableCell>
+                  <TableCell className="font-mono">
                     {formatPackagePrice(booking.totalAmount)}
                   </TableCell>
                   <TableCell>

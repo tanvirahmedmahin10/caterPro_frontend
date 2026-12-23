@@ -86,7 +86,11 @@ export function BookingForm({
         contactNumber,
         specialInstructions: text("specialInstructions"),
       })
-      toast.success(`Booking requested. Reference ${booking.bookingId}.`)
+      toast.success(
+        <span>
+          Booking requested. Reference <span className="font-mono">{booking.bookingId}</span>.
+        </span>
+      )
       router.replace("/dashboard/customer/bookings")
     } catch (error) {
       submitting.current = false
@@ -146,7 +150,7 @@ export function BookingForm({
             required
           />
           <span className="text-xs font-normal text-[var(--muted-ink)]">
-            Minimum {item.minimumGuestCount} guests
+            Minimum <span className="font-mono">{item.minimumGuestCount}</span> guests
           </span>
         </label>
         <label className="grid gap-2 text-sm font-medium">
@@ -184,11 +188,11 @@ export function BookingForm({
         <dl className="space-y-3 text-sm">
           <div className="flex justify-between gap-3">
             <dt>Price per person</dt>
-            <dd>{formatPackagePrice(item.pricePerPerson)}</dd>
+            <dd className="font-mono">{formatPackagePrice(item.pricePerPerson)}</dd>
           </div>
           <div className="flex justify-between gap-3 border-t border-current/10 pt-3">
             <dt className="font-semibold">Estimated total</dt>
-            <dd aria-live="polite" className="font-semibold">
+            <dd aria-live="polite" className="font-mono font-semibold">
               {totalIsValid ? formatPackagePrice(total) : "—"}
             </dd>
           </div>

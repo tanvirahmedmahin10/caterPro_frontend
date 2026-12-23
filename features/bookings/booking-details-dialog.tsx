@@ -35,7 +35,7 @@ export function BookingDetailsDialog({
         <DialogHeader>
           <DialogTitle className="wrap-anywhere">{booking.packageSnapshot.name}</DialogTitle>
           <DialogDescription className="wrap-anywhere">
-            Booking {booking.bookingId}
+            Booking <span className="font-mono">{booking.bookingId}</span>
           </DialogDescription>
         </DialogHeader>
         <BookingDetails booking={booking} customerName={customerName} managerName={managerName} />
@@ -55,26 +55,26 @@ export function BookingDetails({
   managerName?: string
 }) {
   const item = booking.packageSnapshot
-  const details = [
-    ...(customerName ? [["Customer", customerName]] : []),
-    ...(managerName ? [["Manager", managerName]] : []),
+  const details: (readonly [label: string, value: string | number, monospace?: boolean])[] = [
+    ...(customerName ? ([["Customer", customerName]] as const) : []),
+    ...(managerName ? ([["Manager", managerName]] as const) : []),
     ["Event name", booking.eventName],
     ["Event type", booking.eventType],
     ["Event date and time (Dhaka)", formatBookingDate(booking.eventDate)],
     ["Event location", booking.eventLocation],
-    ["Guests", booking.guestCount],
+    ["Guests", booking.guestCount, true],
     ["Contact number", booking.contactNumber],
     ["Category", item.category],
-    ["Price per person", formatPackagePrice(booking.pricePerPerson)],
-    ["Minimum guests", item.minimumGuestCount],
-    ["Total amount", formatPackagePrice(booking.totalAmount)],
+    ["Price per person", formatPackagePrice(booking.pricePerPerson), true],
+    ["Minimum guests", item.minimumGuestCount, true],
+    ["Total amount", formatPackagePrice(booking.totalAmount), true],
     ["Booking status", formatBookingStatus(booking.bookingStatus)],
     ["Payment status", formatPaymentStatus(booking)],
     ...(booking.createdAt
-      ? [["Requested on (Dhaka)", formatBookingDate(booking.createdAt)]]
+      ? ([["Requested on (Dhaka)", formatBookingDate(booking.createdAt)]] as const)
       : []),
     ...(booking.completedAt
-      ? [["Completed on (Dhaka)", formatBookingDate(booking.completedAt)]]
+      ? ([["Completed on (Dhaka)", formatBookingDate(booking.completedAt)]] as const)
       : []),
   ]
 
@@ -95,10 +95,12 @@ export function BookingDetails({
         {item.description}
       </p>
       <dl className="grid gap-x-4 gap-y-3 text-sm sm:grid-cols-2">
-        {details.map(([label, value]) => (
+        {details.map(([label, value, monospace]) => (
           <div key={label} className="min-w-0 wrap-anywhere">
             <dt className="text-muted-foreground">{label}</dt>
-            <dd className="font-medium">{value}</dd>
+            <dd className={monospace ? "font-mono font-medium" : "font-medium"}>
+              {value}
+            </dd>
           </div>
         ))}
       </dl>
