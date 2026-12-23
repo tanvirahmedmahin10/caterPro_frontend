@@ -11,7 +11,8 @@ import { PublicPackageCard } from "@/features/packages/public-package-card"
 async function FeaturedPackages() {
   const [packages, categories] = await Promise.all([
     listPublicPackages(
-      new URLSearchParams({ isFeatured: "true", sort: "newest", limit: "6" })
+      new URLSearchParams({ isFeatured: "true", sort: "newest", limit: "6" }),
+      true
     ).catch(() => null),
     listPublicCategories().catch(() => []),
   ])

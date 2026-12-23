@@ -36,11 +36,29 @@ type PackagePage = ApiResult<PublicPackage[]> & {
   meta: { page: number; limit: number; total: number; totalPages: number }
 }
 
-function fetchPublic(path: string) {
-  return fetch(new URL(`/api/v1${path}`, authServerURL), {
-    cache: "no-store",
-    signal: AbortSignal.timeout(8000),
+const catalogOrigin = process.env.BACKEND_ORIGIN?.trim() || authServerURL
+const catalogRevalidateSeconds = 30
+const retryableStatus = new Set([502, 503, 504])
+
+async function fetchPublic(path: string, cacheCatalog = false) {
+  const url = new URL(`/api/v1${path}`, catalogOrigin)
+  const request = () => fetch(url, {
+    ...(cacheCatalog && process.env.NODE_ENV === "production"
+      ? { next: { revalidate: catalogRevalidateSeconds } }
+      : { cache: "no-store" }),
+    signal: AbortSignal.timeout(5000),
   })
+
+  try {
+    const response = await request()
+    if (!retryableStatus.has(response.status)) return response
+    await response.body?.cancel().catch(() => {})
+  } catch (error) {
+    if (!(error instanceof TypeError) && !(error instanceof DOMException && error.name === "TimeoutError")) throw error
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, 300))
+  return request()
 }
 
 async function requireData<T>(response: Response): Promise<T> {
@@ -48,8 +66,8 @@ async function requireData<T>(response: Response): Promise<T> {
   return response.json()
 }
 
-export async function listPublicPackages(query: URLSearchParams) {
-  return requireData<PackagePage>(await fetchPublic(`/packages?${query}`))
+export async function listPublicPackages(query: URLSearchParams, cacheCatalog = false) {
+  return requireData<PackagePage>(await fetchPublic(`/packages?${query}`, cacheCatalog))
 }
 
 export async function getPublicPackage(id: string) {
@@ -66,14 +84,14 @@ export async function getPublicCategory(id: string) {
 
 export async function listPublicCategories() {
   const { data } = await requireData<ApiResult<CategoryOption[]>>(
-    await fetchPublic("/categories/options")
+    await fetchPublic("/categories/options", true)
   )
   return data
 }
 
 export async function listPublicCategoryCards(limit: number) {
   const { data } = await requireData<ApiResult<CategoryPage>>(
-    await fetchPublic(`/categories?limit=${limit}`)
+    await fetchPublic(`/categories?limit=${limit}`, true)
   )
   return data.categories
 }

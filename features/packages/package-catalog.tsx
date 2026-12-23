@@ -80,10 +80,10 @@ export async function PackageCatalog({
 
   const narrowed = Boolean(search || categoryId || min || max)
   const [categories, results, available] = await Promise.all([
-    listPublicCategories(),
-    filterError ? null : listPublicPackages(apiQuery),
+    listPublicCategories().catch(() => []),
+    filterError ? null : listPublicPackages(apiQuery, filters.size === 0 && page === 1),
     !filterError && narrowed
-      ? listPublicPackages(new URLSearchParams({ limit: "1" }))
+      ? listPublicPackages(new URLSearchParams({ limit: "1" }), true)
       : null,
   ])
   const categoryNames = new Map(categories.map(({ _id, name }) => [_id, name]))
