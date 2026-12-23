@@ -95,7 +95,7 @@ export function CustomerBookings() {
               <TableRow>
                 <TableHead scope="col">Booking ID</TableHead>
                 <TableHead scope="col">Package</TableHead>
-                <TableHead scope="col">Event date and time (Dhaka)</TableHead>
+                <TableHead scope="col" className="w-40 whitespace-normal">Event date and time (Dhaka)</TableHead>
                 <TableHead scope="col">Guests</TableHead>
                 <TableHead scope="col">Total</TableHead>
                 <TableHead scope="col">Booking status</TableHead>
@@ -108,29 +108,29 @@ export function CustomerBookings() {
             <TableBody>
               {bookings.map((booking) => (
                 <TableRow key={booking._id}>
-                  <TableCell className="max-w-40 font-mono text-xs font-medium wrap-anywhere whitespace-normal">
+                  <TableCell data-label="Booking ID" className="max-w-40 font-mono text-xs font-medium wrap-anywhere whitespace-normal">
                     {booking.bookingId}
                   </TableCell>
-                  <TableCell className="min-w-32 wrap-anywhere whitespace-normal">
+                  <TableCell data-label="Package" className="min-w-32 wrap-anywhere whitespace-normal">
                     {booking.packageSnapshot.name}
                   </TableCell>
-                  <TableCell>{formatBookingDate(booking.eventDate)}</TableCell>
-                  <TableCell className="font-mono">{booking.guestCount}</TableCell>
-                  <TableCell className="font-mono">
+                  <TableCell data-label="Event date and time (Dhaka)" className="whitespace-normal">{formatBookingDate(booking.eventDate)}</TableCell>
+                  <TableCell data-label="Guests" className="font-mono">{booking.guestCount}</TableCell>
+                  <TableCell data-label="Total" className="font-mono">
                     {formatPackagePrice(booking.totalAmount)}
                   </TableCell>
-                  <TableCell>
+                  <TableCell data-label="Booking status">
                     <Badge variant="secondary">
                       {formatBookingStatus(booking.bookingStatus)}
                     </Badge>
                   </TableCell>
-                  <TableCell>
+                  <TableCell data-label="Payment status">
                     <Badge variant="outline">
                       {formatPaymentStatus(booking)}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-1">
+                  <TableCell data-actions="" className="text-right">
+                    <div className="flex flex-wrap justify-end gap-1">
                       <Link
                         href={`/dashboard/customer/bookings/${booking._id}`}
                         className={buttonVariants({ variant: "ghost" })}

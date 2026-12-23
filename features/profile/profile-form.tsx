@@ -112,7 +112,7 @@ export function ProfileForm({ role }: { role: "CUSTOMER" | "MANAGER" }) {
   }
 
   return (
-    <section aria-labelledby="profile-heading" className="max-w-3xl space-y-6">
+    <section aria-labelledby="profile-heading" className="mx-auto max-w-3xl space-y-6">
       <h1
         id="profile-heading"
         className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl"
@@ -144,7 +144,7 @@ export function ProfileForm({ role }: { role: "CUSTOMER" | "MANAGER" }) {
           </div>
         </LoadingSkeleton>
       ) : (
-        <form key={version} onSubmit={save} className="space-y-6 border-t pt-6">
+        <form key={version} onSubmit={save} className="space-y-6 rounded-xl border bg-card p-4 sm:p-6">
           <fieldset
             disabled={pending}
             className="grid min-w-0 gap-4 sm:grid-cols-2"

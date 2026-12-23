@@ -39,6 +39,8 @@ export function DashboardNav({
   onNavigate?: () => void
 }) {
   const pathname = usePathname()
+  const active = (path: string) =>
+    pathname === path || (path !== href && pathname.startsWith(path + "/"))
   const links = [{ href, label: "Overview", Icon: LayoutDashboard }]
   if (role === "ADMIN") {
     links.push(
@@ -104,13 +106,13 @@ export function DashboardNav({
           key={href}
           href={href}
           prefetch={false}
-          aria-current={pathname === href ? "page" : undefined}
+          aria-current={active(href) ? "page" : undefined}
           onClick={onNavigate}
           className={cn(
             buttonVariants({ variant: "ghost", size: "lg" }),
-            "w-full justify-start gap-3",
-            pathname === href &&
-              "bg-emerald-50 text-[#056047] hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-200"
+            "h-11 w-full justify-start gap-3 px-3 font-semibold",
+            active(href) &&
+              "bg-accent text-primary hover:bg-accent hover:text-primary"
           )}
         >
           <Icon aria-hidden="true" />
@@ -140,8 +142,8 @@ export function DashboardMenu({
       >
         <Menu aria-hidden="true" />
       </DialogTrigger>
-      <DialogContent className="inset-y-0 left-0 h-dvh w-72 max-w-[calc(100%-3rem)] translate-x-0 translate-y-0 content-start gap-6 rounded-none bg-sidebar p-5 text-sidebar-foreground motion-reduce:animate-none sm:max-w-72">
-        <DialogTitle>Dashboard navigation</DialogTitle>
+      <DialogContent className="inset-y-0 left-0 h-dvh max-h-dvh w-72 max-w-[calc(100%-3rem)] translate-x-0 translate-y-0 content-start gap-6 overflow-y-auto rounded-none bg-sidebar p-5 text-sidebar-foreground motion-reduce:animate-none sm:max-w-72">
+        <DialogTitle className="pr-8 text-xl">Dashboard navigation</DialogTitle>
         <DashboardNav
           href={href}
           role={role}

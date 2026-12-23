@@ -33,7 +33,7 @@ export async function PackageCatalog({
   const inDashboard = basePath !== "/packages"
   const params = await searchParams
   const filters = new URLSearchParams()
-  for (const key of ["search", "categoryId", "minPrice", "maxPrice", "sort"]) {
+  for (const key of ["search", "categoryId", "guestCount", "minPrice", "maxPrice", "sort"]) {
     const value = params[key]
     if (typeof value === "string" && value.trim())
       filters.set(key, value.trim())
@@ -56,6 +56,10 @@ export async function PackageCatalog({
   }
   const search = filters.get("search")
   const categoryId = filters.get("categoryId")
+  const guests = filters.get("guestCount")
+  if (guests && (!/^\d+$/.test(guests) || !Number.isSafeInteger(Number(guests)) || Number(guests) < 1)) {
+    filterError = "Enter a whole number of guests greater than zero."
+  }
   const sort = filters.get("sort")
   if (
     (search && search.length > 100) ||
@@ -78,7 +82,7 @@ export async function PackageCatalog({
   apiQuery.set("page", String(page))
   apiQuery.set("limit", String(packagesPerPage))
 
-  const narrowed = Boolean(search || categoryId || min || max)
+  const narrowed = Boolean(search || guests || categoryId || min || max)
   const [categories, results, available] = await Promise.all([
     listPublicCategories().catch(() => []),
     filterError ? null : listPublicPackages(apiQuery, filters.size === 0 && page === 1),
@@ -108,14 +112,14 @@ export async function PackageCatalog({
       >
         <div
           className={cn(
-            "space-y-7",
-            inDashboard ? "pb-6" : "frame py-9 md:py-13"
+            "space-y-6",
+            inDashboard ? "pb-6" : "frame py-8 md:py-10"
           )}
         >
           <h1
             id="catalog-heading"
             className={cn(
-              "text-4xl tracking-tight sm:text-5xl",
+              "text-3xl tracking-tight sm:text-4xl lg:text-[2.375rem]",
               inDashboard ? "font-serif font-semibold" : "display"
             )}
           >
@@ -133,7 +137,7 @@ export async function PackageCatalog({
       {results && (
         <section
           aria-label="Package results"
-          className={cn("min-h-72 py-8 md:py-11", !inDashboard && "frame")}
+          className={cn("@container min-h-72 py-8", !inDashboard && "frame")}
         >
           <p
             className="mb-6 text-sm text-[var(--muted-ink,var(--muted-foreground))]"
@@ -143,7 +147,7 @@ export async function PackageCatalog({
             {narrowed && <> · {results.meta.total} matching your filters</>}
           </p>
           {results.data.length ? (
-            <div className="grid gap-x-6 gap-y-10 max-lg:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid auto-rows-fr gap-x-7 gap-y-8 @min-[36rem]:grid-cols-2 @min-[57rem]:grid-cols-3 @min-[57rem]:gap-x-9">
               {results.data.map((item) => (
                 <PublicPackageCard
                   key={item._id}
@@ -162,7 +166,7 @@ export async function PackageCatalog({
           {totalPages > 1 && (
             <nav
               aria-label="Package pagination"
-              className="mt-10 flex flex-wrap items-center justify-center gap-4 border-t border-current/10 pt-6"
+              className="mt-10 flex flex-wrap items-center justify-center gap-2 border-t border-current/10 pt-6 sm:gap-4"
             >
               {page > 1 && (
                 <Link

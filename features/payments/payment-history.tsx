@@ -236,22 +236,22 @@ function AwaitingPayments({ role }: { role: "MANAGER" | "ADMIN" }) {
                 <TableBody>
                   {result.bookings.map((booking) => (
                     <TableRow key={booking._id}>
-                      <TableCell>
+                      <TableCell data-label="Booking">
                         <p>{booking.packageName}</p>
                         <p className="font-mono text-xs text-muted-foreground">
                           {booking.bookingReference}
                         </p>
                       </TableCell>
-                      <TableCell>{booking.customerName ?? "—"}</TableCell>
+                      <TableCell data-label="Customer">{booking.customerName ?? "—"}</TableCell>
                       {role === "ADMIN" && (
-                        <TableCell>{booking.managerName ?? "—"}</TableCell>
+                        <TableCell data-label="Manager">{booking.managerName ?? "—"}</TableCell>
                       )}
-                      <TableCell>
+                      <TableCell data-label="Completed (Dhaka)">
                         {booking.completedAt
                           ? formatBookingDate(booking.completedAt)
                           : "—"}
                       </TableCell>
-                      <TableCell className="font-mono">
+                      <TableCell data-label="Amount due" className="font-mono">
                         {formatPackagePrice(booking.totalAmount)}
                       </TableCell>
                     </TableRow>
@@ -313,7 +313,7 @@ export function PaymentHistory({ role }: { role: DashboardRole }) {
       >
         {title}
       </h1>
-      <label className="grid max-w-48 gap-2 text-sm font-medium">
+      <label className="filter-controls grid max-w-56 gap-2 text-sm font-semibold">
         Payment status
         <NativeSelect
           className="w-full"
@@ -378,10 +378,10 @@ export function PaymentHistory({ role }: { role: DashboardRole }) {
                 <TableBody>
                   {result.payments.map((payment) => (
                     <TableRow key={payment._id}>
-                      <TableCell>
+                      <TableCell data-label="Transaction ID">
                         <Button
                           variant="link"
-                          className="h-auto px-0 font-mono text-xs"
+                          className="h-auto max-w-full px-0 font-mono text-xs wrap-anywhere whitespace-normal"
                           onClick={() => setSelected(payment._id)}
                         >
                           {payment.transactionId}
@@ -392,23 +392,23 @@ export function PaymentHistory({ role }: { role: DashboardRole }) {
                           </p>
                         )}
                       </TableCell>
-                      <TableCell>
+                      <TableCell data-label="Booking">
                         <p>{payment.packageName ?? "Package unavailable"}</p>
                         <p className="font-mono text-xs text-muted-foreground">
                           {payment.bookingReference ?? payment.bookingId}
                         </p>
                       </TableCell>
                       {role !== "CUSTOMER" && (
-                        <TableCell>{payment.customerName ?? "—"}</TableCell>
+                        <TableCell data-label="Customer">{payment.customerName ?? "—"}</TableCell>
                       )}
                       {role === "ADMIN" && (
-                        <TableCell>{payment.managerName ?? "—"}</TableCell>
+                        <TableCell data-label="Manager">{payment.managerName ?? "—"}</TableCell>
                       )}
-                      <TableCell className="font-mono">
+                      <TableCell data-label="Amount" className="font-mono">
                         {formatPackagePrice(payment.amount)}
                       </TableCell>
-                      <TableCell>{payment.method ?? "Not recorded"}</TableCell>
-                      <TableCell>
+                      <TableCell data-label="Payment method">{payment.method ?? "Not recorded"}</TableCell>
+                      <TableCell data-label="Status">
                         <Badge variant="outline">
                           {formatBookingStatus(payment.status)}
                         </Badge>

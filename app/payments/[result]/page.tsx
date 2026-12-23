@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { CircleAlert, CircleCheck, CircleX } from "lucide-react"
 import { Brand } from "@/components/layout/brand"
 import { buttonVariants } from "@/components/ui/button"
+import { PaymentToast } from "./payment-toast"
 
 export const metadata = { title: "Checkout Result | CaterPro" }
 
@@ -48,6 +49,9 @@ export default async function PaymentResultPage({
   return (
     <main className="mx-auto grid min-h-svh w-full max-w-lg content-center gap-5 px-6 py-12">
       <Brand />
+      {(result === "success" || result === "failed") && (
+        <PaymentToast result={result} message={title} />
+      )}
       <Icon aria-hidden="true" className={"mt-3 size-10 " + color} />
       <h1 className="font-serif text-4xl font-semibold tracking-tight">
         {title}

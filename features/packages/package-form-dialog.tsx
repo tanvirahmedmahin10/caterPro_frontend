@@ -149,7 +149,7 @@ export function PackageFormDialog({
         <form onSubmit={submit} className="space-y-5">
           <fieldset
             disabled={pending}
-            className="grid min-w-0 gap-4 sm:grid-cols-2"
+            className="grid min-w-0 items-start gap-4 sm:grid-cols-2"
           >
             <label className="grid gap-2 font-medium">
               Package name

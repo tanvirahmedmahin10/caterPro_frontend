@@ -1,35 +1,59 @@
-"use client"
-
 import Image from "next/image"
-import { motion, MotionConfig } from "motion/react"
-import { useState } from "react"
+import * as motion from "motion/react-client"
+import { cn } from "@/lib/utils"
 
-export function HeroPhoto() {
-  const [photoLoaded, setPhotoLoaded] = useState(false)
-
+export function HeroPhoto({
+  photo,
+  compact = false,
+}: {
+  photo: string
+  compact?: boolean
+}) {
+  const sideSize = compact ? "110px" : "(min-width: 1424px) 251px, 20vw"
   return (
-    <figure className="relative aspect-[1.43] overflow-hidden rounded-2xl md:aspect-auto md:min-h-[325px] md:self-stretch lg:min-h-[clamp(335px,28vw,390px)]">
-      <MotionConfig reducedMotion="user">
-        <motion.div
-          className="absolute inset-0 origin-[50%_45%] motion-reduce:transform-none!"
-          initial={{ scale: 1.18 }}
-          animate={{ scale: photoLoaded ? 1 : 1.18 }}
-          transition={{ duration: 1.35, ease: "easeOut" }}
-        >
-          <Image
-            src="/reception.jpg"
-            alt="A long reception table set with glassware and fresh flowers"
-            fill
-            priority
-            onLoad={() => setPhotoLoaded(true)}
-            sizes="(max-width:767px) 90vw, (max-width:1280px) 45vw, 560px"
-            className="object-cover"
-          />
-        </motion.div>
-      </MotionConfig>
-      <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-slate-950/80 to-transparent px-6 pt-16 pb-5 text-sm font-medium text-white">
-        Pay only after your event
-      </figcaption>
-    </figure>
+    <div
+      aria-hidden="true"
+      className={cn(
+        "grid grid-cols-[1fr_2.15fr_1fr] gap-2 overflow-hidden",
+        compact
+          ? "h-24 w-full lg:h-32 lg:max-w-md"
+          : "mx-auto mt-8 h-[clamp(8rem,16.7vw,14.875rem)] w-[90%] max-w-[66.75rem] sm:w-[84%] sm:gap-3.5 lg:w-3/4"
+      )}
+    >
+      <div className="relative overflow-hidden rounded-xl">
+        <Image
+          src="/reception.jpg"
+          alt=""
+          fill
+          sizes={sideSize}
+          className="object-cover"
+        />
+      </div>
+      <motion.div
+        key={photo}
+        initial={{ opacity: 0.65 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.35 }}
+        className="relative overflow-hidden rounded-xl bg-muted motion-reduce:opacity-100!"
+      >
+        <Image
+          src={`/${photo}.jpg`}
+          alt=""
+          fill
+          loading="eager"
+          sizes={compact ? "240px" : "(min-width: 1424px) 539px, 46vw"}
+          className="object-cover"
+        />
+      </motion.div>
+      <div className="relative overflow-hidden rounded-xl">
+        <Image
+          src="/feast.jpg"
+          alt=""
+          fill
+          sizes={sideSize}
+          className="object-cover"
+        />
+      </div>
+    </div>
   )
 }

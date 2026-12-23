@@ -172,7 +172,7 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                   Event and package
                 </TableHead>
                 <TableHead scope="col">Customer</TableHead>
-                <TableHead scope="col">Date and time (Dhaka)</TableHead>
+                <TableHead scope="col" className="w-40 whitespace-normal">Date and time (Dhaka)</TableHead>
                 <TableHead scope="col">Location</TableHead>
                 <TableHead scope="col">Guests</TableHead>
                 <TableHead scope="col">Total</TableHead>
@@ -191,13 +191,13 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                     : []
                 return (
                   <TableRow key={booking._id}>
-                    <TableCell className="max-w-52 min-w-36 pl-4 wrap-anywhere whitespace-normal">
+                    <TableCell data-label="Event and package" className="max-w-52 min-w-36 pl-4 wrap-anywhere whitespace-normal">
                       <p className="font-medium">{booking.eventName}</p>
                       <p className="text-xs text-muted-foreground">
                         {booking.packageSnapshot.name}
                       </p>
                     </TableCell>
-                    <TableCell className="max-w-44 min-w-28 wrap-anywhere whitespace-normal">
+                    <TableCell data-label="Customer" className="max-w-44 min-w-28 wrap-anywhere whitespace-normal">
                       <p>
                         {booking.customerName ?? "Customer name unavailable"}
                       </p>
@@ -205,24 +205,24 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                         {booking.contactNumber}
                       </p>
                     </TableCell>
-                    <TableCell>
+                    <TableCell data-label="Date and time (Dhaka)" className="whitespace-normal">
                       {formatBookingDate(booking.eventDate)}
                     </TableCell>
-                    <TableCell className="max-w-44 min-w-24 wrap-anywhere whitespace-normal">
+                    <TableCell data-label="Location" className="max-w-44 min-w-24 wrap-anywhere whitespace-normal">
                       {booking.eventLocation}
                     </TableCell>
-                    <TableCell className="font-mono">{booking.guestCount}</TableCell>
-                    <TableCell className="font-mono">
+                    <TableCell data-label="Guests" className="font-mono">{booking.guestCount}</TableCell>
+                    <TableCell data-label="Total" className="font-mono">
                       {formatPackagePrice(booking.totalAmount)}
                     </TableCell>
-                    <TableCell>
+                    <TableCell data-label="Status">
                       <Badge variant="secondary">
                         {formatBookingStatus(booking.bookingStatus)}
                       </Badge>
                       {booking.moderationHeld && <Badge variant="outline" className="ml-1">On hold</Badge>}
                     </TableCell>
-                    <TableCell className="pr-4">
-                      <div className="flex justify-end gap-1">
+                    <TableCell data-actions="" className="pr-4">
+                      <div className="flex flex-wrap justify-end gap-1">
                         <Button
                           variant="ghost"
                           size="sm"

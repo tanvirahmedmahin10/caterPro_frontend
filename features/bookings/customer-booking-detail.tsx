@@ -44,7 +44,7 @@ export function CustomerBookingDetail({ id }: { id: string }) {
   }, [id, validId, attempt])
 
   return (
-    <section className="max-w-3xl space-y-6">
+    <section className="mx-auto max-w-3xl space-y-6">
       <Link
         href="/dashboard/customer/bookings"
         className={buttonVariants({ variant: "outline" })}

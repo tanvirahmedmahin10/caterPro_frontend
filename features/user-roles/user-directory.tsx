@@ -93,10 +93,10 @@ export function UserDirectory({ role }: { role: "MANAGER" | "CUSTOMER" }) {
           />
         )}
       </div>
-      <form onSubmit={search} className="flex max-w-lg items-end gap-2">
-        <label className="grid min-w-0 flex-1 gap-2 text-sm font-medium">
+      <form onSubmit={search} className="filter-controls flex max-w-lg items-end gap-3 max-[380px]:flex-col max-[380px]:items-stretch">
+        <label className="grid min-w-0 flex-1 gap-2 text-sm font-medium max-[380px]:flex-auto">
           Search by name or email
-          <Input name="search" type="search" maxLength={100} className="h-9" />
+          <Input name="search" type="search" maxLength={100} />
         </label>
         <Button type="submit" size="lg" variant="outline">
           Search
@@ -153,7 +153,7 @@ export function UserDirectory({ role }: { role: "MANAGER" | "CUSTOMER" }) {
           )}
           {(query.page > 1 || result.hasMore) && (
             <nav
-              className="flex items-center gap-3"
+              className="flex flex-wrap items-center gap-3"
               aria-label={`${title} pages`}
             >
               <Button

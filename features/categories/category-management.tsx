@@ -188,16 +188,16 @@ export function CategoryManagement() {
               <TableBody>
                 {result.categories.map((category) => (
                   <TableRow key={category._id}>
-                    <TableCell className="pl-4">
+                    <TableCell data-label="Image" className="pl-4">
                       <CategoryImage
                         key={category.image}
                         src={category.image}
                       />
                     </TableCell>
-                    <TableCell className="font-medium wrap-anywhere whitespace-normal">
+                    <TableCell data-label="Name" className="font-medium wrap-anywhere whitespace-normal">
                       {category.name}
                     </TableCell>
-                    <TableCell className="whitespace-normal text-muted-foreground">
+                    <TableCell data-label="Description" className="whitespace-normal text-muted-foreground">
                       <span
                         className="line-clamp-3 wrap-anywhere"
                         title={category.description}
@@ -205,7 +205,7 @@ export function CategoryManagement() {
                         {category.description}
                       </span>
                     </TableCell>
-                    <TableCell>
+                    <TableCell data-label="Status">
                       <Badge
                         variant={category.isActive ? "secondary" : "outline"}
                         className={
@@ -217,7 +217,7 @@ export function CategoryManagement() {
                         {category.isActive ? "Active" : "Inactive"}
                       </Badge>
                     </TableCell>
-                    <TableCell className="pr-4">
+                    <TableCell data-actions="" className="pr-4">
                       <div className="flex justify-end gap-1">
                         <Button
                           variant="ghost"

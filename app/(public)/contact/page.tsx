@@ -38,7 +38,7 @@ export default function ContactPage() {
         </p>
         <a
           href={`mailto:${contactEmail}?subject=Catering%20partnership`}
-          className={buttonVariants({ variant: "outline" })}
+          className={buttonVariants()}
         >
           Email about partnerships
         </a>

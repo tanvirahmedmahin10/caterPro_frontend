@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Suspense } from "react"
 import { ArrowRight } from "lucide-react"
+import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { PackageGridSkeleton } from "@/features/packages/package-grid-skeleton"
 import {
@@ -28,7 +29,7 @@ async function FeaturedPackages() {
   const categoryNames = new Map(categories.map(({ _id, name }) => [_id, name]))
 
   return (
-    <div className="mt-6 grid gap-x-6 gap-y-10 max-lg:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-7 grid auto-rows-fr gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-9">
       {packages.data.map((item) => (
         <PublicPackageCard
           key={item._id}
@@ -43,20 +44,17 @@ async function FeaturedPackages() {
 
 export function Packages() {
   return (
-    <section className="frame py-12 md:py-16" id="services">
+    <section className="frame scroll-mt-6 py-9 md:py-11" id="services">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="section-title">Featured catering packages</h2>
+        <h2 className="section-title">Featured packages</h2>
         <Link
           href="/packages"
-          className={buttonVariants({
-            variant: "link",
-            className: "px-0 text-[var(--accent-ink)]",
-          })}
+          className={cn(buttonVariants({ variant: "link" }), "h-10 px-0 font-semibold")}
         >
           View all packages <ArrowRight size={18} />
         </Link>
       </div>
-      <Suspense fallback={<PackageGridSkeleton className="mt-6" />}>
+      <Suspense fallback={<PackageGridSkeleton className="mt-7" />}>
         <FeaturedPackages />
       </Suspense>
     </section>

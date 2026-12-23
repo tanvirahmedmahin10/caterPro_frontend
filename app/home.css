@@ -4,25 +4,17 @@
   }
 }
 :is(#home, .public-catalog) {
-  --paper: #fff;
-  --ink: #101c35;
-  --muted-ink: #465570;
-  --wash: #f7f9fb;
-  --accent-ink: #056047;
-  background: var(--paper);
-  color: var(--ink);
-}
-.dark :is(#home, .public-catalog) {
-  --paper: #112920;
-  --ink: #fbfaf1;
-  --muted-ink: #d4ded8;
-  --wash: #1b382d;
-  --accent-ink: #ffda99;
+  --paper: var(--background);
+  --ink: var(--foreground);
+  --muted-ink: var(--muted-foreground);
+  --wash: var(--muted);
+  --accent-ink: var(--primary);
 }
 :is(#home, .public-catalog) .frame {
-  width: min(88%, 1160px);
+  width: min(88%, 1232px);
   margin-inline: auto;
 }
+
 :is(#home, .public-catalog) .display,
 :is(#home, .public-catalog) .section-title {
   font-family: var(--font-fraunces);
@@ -33,9 +25,12 @@
   letter-spacing: -0.04em;
   line-height: 1.1;
 }
-#home button {
-  cursor: pointer;
+@media (min-width: 640px) {
+  #services .package-card-photo {
+    aspect-ratio: 2.2;
+  }
 }
+
 :is(#home, .public-catalog) footer a:hover {
   text-decoration: underline;
 }

@@ -14,7 +14,7 @@ CaterPro is a catering service management platform. Customers compare fixed-pric
 - **Admin dashboard** for managing customers, managers, categories, and packages, handling booking issues, and reviewing transactions and platform analytics.
 - **CaterPro Assistant** for package suggestions based on event type, guest count, budget, and food preferences, plus answers about booking and payment.
 - **Authentication** with Better Auth email and password sign-in, Google sign-in, and role-based access.
-- **Responsive interface** with light and dark themes, loading skeletons, and Motion animations that honor reduced-motion preferences.
+- **Responsive interface** with a consistent light theme, loading skeletons, and Motion animations that honor reduced-motion preferences.
 
 ## Technologies and npm packages
 

@@ -77,10 +77,7 @@ export default async function PackageDetailsPage({
           <Link
             href={`/packages/${item._id}/book`}
             prefetch={false}
-            className={buttonVariants({
-              size: "lg",
-              className: "bg-[#056047] text-black hover:bg-[#174e3e]",
-            })}
+            className={buttonVariants({ size: "lg" })}
           >
             Book This Package
           </Link>

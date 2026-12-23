@@ -1,5 +1,6 @@
 "use client"
 
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import Link from "next/link"
 import { useState, type FormEvent } from "react"
 import toast from "react-hot-toast"
@@ -121,24 +122,23 @@ export function UserDetailsDialog({
           <form onSubmit={saveRole} className="space-y-3 border-t pt-4">
             <label className="grid gap-2 font-medium">
               {user.role === "CUSTOMER" ? "Promote to" : "New role"}
-              <select
+              <NativeSelect
                 name="role"
                 defaultValue=""
                 required
                 disabled={saving || confirming}
-                className="h-9 rounded-md border border-input bg-background px-3 focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <option value="" disabled>
+                <NativeSelectOption value="" disabled>
                   Select a role
-                </option>
+                </NativeSelectOption>
                 {Object.entries(roleLabels)
                   .filter(([role]) => role !== user.role)
                   .map(([role, label]) => (
-                    <option key={role} value={role}>
+                    <NativeSelectOption key={role} value={role}>
                       {label}
-                    </option>
+                    </NativeSelectOption>
                   ))}
-              </select>
+              </NativeSelect>
             </label>
             <Button type="submit" disabled={saving || confirming}>
               Save role

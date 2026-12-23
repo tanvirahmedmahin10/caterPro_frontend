@@ -49,7 +49,7 @@ export function Navbar() {
       }}
       className="relative z-10 border-b border-current/10 bg-[var(--paper)]"
     >
-      <div className="frame flex h-16 items-center justify-between gap-4">
+      <div className="frame flex h-16 items-center justify-between gap-2 lg:h-19 lg:gap-4">
         <Brand />
         <nav
           id="navigation"
@@ -78,7 +78,7 @@ export function Navbar() {
             </Link>
           )}
         </nav>
-        <div className="flex items-center gap-3 text-sm font-medium sm:gap-6">
+        <div className="flex items-center gap-1 text-sm font-medium sm:gap-6">
           {!isPending &&
             (session ? (
               <NavbarAccount key={session.session.id} />
@@ -91,7 +91,7 @@ export function Navbar() {
                   href="/register"
                   className={cn(
                     buttonVariants(),
-                    "h-9 rounded-lg bg-[#056047] px-4 text-white hover:bg-[#22694f]"
+                    "h-10 px-3 sm:px-5"
                   )}
                 >
                   Register
@@ -99,7 +99,7 @@ export function Navbar() {
               </>
             ))}
           <button
-            className="lg:hidden"
+            className="-mr-2 grid size-11 place-items-center rounded-lg hover:bg-muted lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-controls="navigation"
             aria-expanded={open}

@@ -64,7 +64,7 @@ export function CateringChat({ role }: { role: DashboardRole }) {
   return (
     <section
       aria-labelledby="chat-heading"
-      className="mx-auto flex max-w-3xl flex-col gap-5"
+      className="mx-auto flex w-full max-w-3xl flex-col gap-5"
     >
       <h1
         id="chat-heading"
@@ -155,7 +155,6 @@ export function CateringChat({ role }: { role: DashboardRole }) {
               size="icon-lg"
               aria-label="Send message"
               disabled={pending || !draft.trim()}
-              className="size-11 bg-[#056047] text-white hover:bg-[#064e3b]"
             >
               <ArrowUp aria-hidden="true" />
             </Button>

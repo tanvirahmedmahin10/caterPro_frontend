@@ -205,7 +205,7 @@ export function PackageManagement({
         <>
           <form
             aria-label="Package filters"
-            className="grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_repeat(2,minmax(0,1fr))_auto]"
+            className="filter-controls grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-[1fr_1.2fr_1fr_auto]"
             onSubmit={applyFilters}
             onReset={() => {
               setQuery("")
@@ -240,7 +240,7 @@ export function PackageManagement({
               Visibility
               <NativeSelect name="isVisible" className="w-full">
                 <NativeSelectOption value="">
-                  All visibility statuses
+                  All statuses
                 </NativeSelectOption>
                 <NativeSelectOption value="true">Visible</NativeSelectOption>
                 <NativeSelectOption value="false">Hidden</NativeSelectOption>
@@ -322,17 +322,17 @@ export function PackageManagement({
                     : "Enable"
                 return (
                   <TableRow key={item._id}>
-                    <TableCell className="min-w-32 pl-4 font-medium wrap-anywhere whitespace-normal">
+                    <TableCell data-label="Package" className="min-w-32 pl-4 font-medium wrap-anywhere whitespace-normal">
                       <div className="flex flex-wrap items-center gap-2">
                         <span>{item.name}</span>
                         {isAdmin && item.isFeatured && <Badge variant="outline">Featured</Badge>}
                       </div>
                     </TableCell>
-                    <TableCell className="font-mono">
+                    <TableCell data-label="Price per person" className="font-mono">
                       {formatPackagePrice(item.pricePerPerson)}
                     </TableCell>
-                    <TableCell className="font-mono">{item.minimumGuestCount}</TableCell>
-                    <TableCell>
+                    <TableCell data-label="Minimum guests" className="font-mono">{item.minimumGuestCount}</TableCell>
+                    <TableCell data-label="Availability">
                       <Badge
                         variant={item.isAvailable ? "secondary" : "outline"}
                         className={
@@ -345,7 +345,7 @@ export function PackageManagement({
                       </Badge>
                     </TableCell>
                     {isAdmin && (
-                      <TableCell>
+                      <TableCell data-label="Visibility">
                         <Badge
                           variant={item.isVisible ? "secondary" : "outline"}
                         >
@@ -353,7 +353,7 @@ export function PackageManagement({
                         </Badge>
                       </TableCell>
                     )}
-                    <TableCell className="pr-4">
+                    <TableCell data-actions="" className="pr-4">
                       <div className="flex justify-end gap-1">
                         <Button
                           variant="ghost"

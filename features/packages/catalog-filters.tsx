@@ -18,14 +18,13 @@ export function CatalogFilters({
   action?: string
 }) {
   return (
-    <Form action={action} className="space-y-4" aria-label="Package filters">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_.9fr_.9fr_1.15fr]">
+    <Form action={action} className="filter-controls @container space-y-5" aria-label="Package filters">
+      <div className="grid items-end gap-4 @min-[30rem]:grid-cols-2 @min-[44rem]:grid-cols-3 @min-[69rem]:grid-cols-[1.35fr_1.55fr_.68fr_1fr_1fr_1.18fr]">
         <label className="grid gap-2 text-sm font-medium">
           Package name
           <Input
             name="search"
             type="search"
-            className="h-10 bg-background"
             placeholder="Search packages"
             maxLength={100}
             defaultValue={filters.get("search") ?? ""}
@@ -35,7 +34,7 @@ export function CatalogFilters({
           Category
           <NativeSelect
             name="categoryId"
-            className="w-full [&_select]:h-10 [&_select]:bg-background"
+            className="w-full min-w-0"
             defaultValue={filters.get("categoryId") ?? ""}
           >
             <NativeSelectOption value="">All categories</NativeSelectOption>
@@ -47,11 +46,22 @@ export function CatalogFilters({
           </NativeSelect>
         </label>
         <label className="grid gap-2 text-sm font-medium">
+          Guests
+          <Input
+            name="guestCount"
+            type="number"
+            min={1}
+            step={1}
+            max={Number.MAX_SAFE_INTEGER}
+            placeholder="Any"
+            defaultValue={filters.get("guestCount") ?? ""}
+          />
+        </label>
+        <label className="grid gap-2 text-sm font-medium">
           Min price (BDT)
           <Input
             name="minPrice"
             type="number"
-            className="h-10 bg-background"
             min={0}
             step="0.01"
             placeholder="No minimum"
@@ -63,7 +73,6 @@ export function CatalogFilters({
           <Input
             name="maxPrice"
             type="number"
-            className="h-10 bg-background"
             min={0}
             step="0.01"
             placeholder="No maximum"
@@ -74,7 +83,7 @@ export function CatalogFilters({
           Sort by
           <NativeSelect
             name="sort"
-            className="w-full [&_select]:h-10 [&_select]:bg-background"
+            className="w-full min-w-0"
             defaultValue={filters.get("sort") ?? ""}
           >
             <NativeSelectOption value="">Default</NativeSelectOption>
@@ -92,14 +101,14 @@ export function CatalogFilters({
           {error}
         </p>
       )}
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="submit"
-          className="bg-[#056047] text-white hover:bg-[#174e3e]"
-        >
+      <div className="flex flex-wrap gap-3 @max-[30rem]:[&>*]:grow">
+        <Button type="submit">
           <Search aria-hidden="true" /> Apply filters
         </Button>
-        <Link href={action} className={buttonVariants({ variant: "ghost" })}>
+        <Link
+          href={action}
+          className={buttonVariants({ variant: "outline" })}
+        >
           Clear filters
         </Link>
       </div>

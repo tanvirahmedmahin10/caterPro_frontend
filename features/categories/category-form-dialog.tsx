@@ -106,7 +106,7 @@ export function CategoryFormDialog({
                 type="url"
                 defaultValue={category?.image}
                 maxLength={2048}
-                placeholder="https://example.com/image.jpg"
+                placeholder="https://example.com/…"
                 required
               />
             </label>

@@ -37,23 +37,17 @@ function Metrics({
     <div
       role="group"
       aria-label="Dashboard totals"
-      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-3"
+      className={`grid grid-cols-2 gap-x-5 gap-y-6 rounded-xl bg-muted p-5 lg:grid-cols-3 ${
+        items.length === 5 ? "xl:grid-cols-5" : "xl:grid-cols-4"
+      }`}
     >
       {items.map(({ label, value }) => (
-        <Card key={label} className="min-w-0">
-          <CardContent>
-            <dl className="space-y-2">
-              <dt className="text-sm leading-snug text-muted-foreground">
-                {label}
-              </dt>
-              <dd className="font-mono text-2xl leading-tight font-semibold wrap-anywhere tabular-nums">
-                {typeof value === "number"
-                  ? countFormatter.format(value)
-                  : value}
-              </dd>
-            </dl>
-          </CardContent>
-        </Card>
+        <dl key={label} className="flex min-w-0 flex-col justify-between gap-2">
+          <dt className="text-sm leading-snug text-muted-foreground">{label}</dt>
+          <dd className="font-mono text-xl leading-tight font-semibold wrap-anywhere text-primary tabular-nums">
+            {typeof value === "number" ? countFormatter.format(value) : value}
+          </dd>
+        </dl>
       ))}
     </div>
   )
@@ -139,7 +133,7 @@ function RecentBookings({
             <TableBody>
               {bookings.map((booking) => (
                 <TableRow key={booking._id}>
-                  <TableCell className="max-w-56 font-medium wrap-anywhere whitespace-normal">
+                  <TableCell data-label="Package" className="max-w-56 font-medium wrap-anywhere whitespace-normal">
                     <Link
                       href={`/dashboard/customer/bookings/${booking._id}`}
                       className="underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
@@ -147,13 +141,13 @@ function RecentBookings({
                       {booking.packageName}
                     </Link>
                   </TableCell>
-                  <TableCell>{formatBookingDate(booking.eventDate)}</TableCell>
-                  <TableCell>
+                  <TableCell data-label="Event date (Dhaka)">{formatBookingDate(booking.eventDate)}</TableCell>
+                  <TableCell data-label="Booking status">
                     <Badge variant="secondary">
                       {formatBookingStatus(booking.bookingStatus)}
                     </Badge>
                   </TableCell>
-                  <TableCell>
+                  <TableCell data-label="Payment status">
                     <Badge variant="outline">
                           {formatPaymentStatus(booking)}
                     </Badge>

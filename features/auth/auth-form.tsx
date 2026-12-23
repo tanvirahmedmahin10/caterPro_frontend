@@ -158,7 +158,7 @@ export function AuthForm({
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 space-y-5">
+    <form onSubmit={submit} className="mt-6 space-y-5 [&_label]:block">
       {registering && (
         <div className="space-y-2">
           <label htmlFor="auth-name" className="text-sm font-medium">
@@ -255,7 +255,7 @@ export function AuthForm({
       <Button
         type="submit"
         disabled={pending || googlePending}
-        className="h-11 w-full bg-[#056047] text-white hover:bg-[#064834]"
+        className="w-full"
       >
         {accountCreated
           ? pending
@@ -278,19 +278,19 @@ export function AuthForm({
         </Link>
       )}
       <Button
-  variant="outline"
-  type="button"
-  disabled={pending || googlePending || accountCreated}
-  onClick={signInWithGoogle}
-  className="h-11 w-full gap-2"
->
-  <FcGoogle className="size-5" />
-  {googlePending ? "Connecting to Google…" : "Continue with Google"}
-</Button>
+        variant="outline"
+        type="button"
+        disabled={pending || googlePending || accountCreated}
+        onClick={signInWithGoogle}
+        className="w-full px-2"
+      >
+        <FcGoogle className="size-5" />
+        {googlePending ? "Connecting to Google…" : "Continue with Google"}
+      </Button>
       <p className="text-center text-sm text-muted-foreground">
         {registering ? "Already have an account?" : "New to CaterPro?"}{" "}
         <Link
-          className="font-medium text-foreground underline underline-offset-4"
+          className="font-semibold text-primary underline underline-offset-4"
           href={registering ? "/login" : "/register"}
         >
           {registering ? "Log in" : "Create an account"}

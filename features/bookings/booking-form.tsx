@@ -110,7 +110,7 @@ export function BookingForm({
     >
       <fieldset
         disabled={pending}
-        className="grid min-w-0 gap-4 sm:grid-cols-2"
+        className="grid min-w-0 items-start gap-4 sm:grid-cols-2"
       >
         <legend className="mb-4 font-semibold">Event details</legend>
         <label className="grid gap-2 text-sm font-medium">
@@ -122,7 +122,7 @@ export function BookingForm({
           <Input
             name="eventType"
             maxLength={100}
-            placeholder="Wedding, office lunch, or other event"
+            placeholder="Wedding or office lunch"
             required
           />
         </label>
@@ -192,7 +192,7 @@ export function BookingForm({
           </div>
           <div className="flex justify-between gap-3 border-t border-current/10 pt-3">
             <dt className="font-semibold">Estimated total</dt>
-            <dd aria-live="polite" className="font-mono font-semibold">
+            <dd aria-live="polite" className="font-mono font-semibold wrap-anywhere">
               {totalIsValid ? formatPackagePrice(total) : "—"}
             </dd>
           </div>
@@ -206,7 +206,7 @@ export function BookingForm({
           type="submit"
           size="lg"
           disabled={pending}
-          className="w-full bg-[#056047] text-white hover:bg-[#174e3e]"
+          className="w-full"
         >
           {pending ? "Requesting…" : "Request booking"}
         </Button>

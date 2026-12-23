@@ -109,7 +109,7 @@ export function AdminBookings({ managerId }: { managerId?: string }) {
       </h1>
       <form
         aria-label="Booking filters"
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+        className="filter-controls grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-3"
         onSubmit={applyFilters}
         onReset={() => load("")}
       >
@@ -208,7 +208,7 @@ export function AdminBookings({ managerId }: { managerId?: string }) {
                 </TableHead>
                 <TableHead scope="col">Manager</TableHead>
                 <TableHead scope="col">Package</TableHead>
-                <TableHead scope="col">Event date and time (Dhaka)</TableHead>
+                <TableHead scope="col" className="w-40 whitespace-normal">Event date and time (Dhaka)</TableHead>
                 <TableHead scope="col">Total</TableHead>
                 <TableHead scope="col">Booking status</TableHead>
                 <TableHead scope="col">Payment status</TableHead>
@@ -220,31 +220,31 @@ export function AdminBookings({ managerId }: { managerId?: string }) {
             <TableBody>
               {rows.map((booking) => (
                 <TableRow key={booking._id}>
-                  <TableCell className="max-w-40 min-w-28 pl-4 wrap-anywhere whitespace-normal">
+                  <TableCell data-label="Customer" className="max-w-40 min-w-28 pl-4 wrap-anywhere whitespace-normal">
                     {booking.customerName ?? "Customer unavailable"}
                   </TableCell>
-                  <TableCell className="max-w-40 min-w-28 wrap-anywhere whitespace-normal">
+                  <TableCell data-label="Manager" className="max-w-40 min-w-28 wrap-anywhere whitespace-normal">
                     {booking.managerName ?? "Manager unavailable"}
                   </TableCell>
-                  <TableCell className="max-w-48 min-w-32 wrap-anywhere whitespace-normal">
+                  <TableCell data-label="Package" className="max-w-48 min-w-32 wrap-anywhere whitespace-normal">
                     {booking.packageSnapshot.name}
                   </TableCell>
-                  <TableCell>{formatBookingDate(booking.eventDate)}</TableCell>
-                  <TableCell className="font-mono">
+                  <TableCell data-label="Event date and time (Dhaka)" className="whitespace-normal">{formatBookingDate(booking.eventDate)}</TableCell>
+                  <TableCell data-label="Total" className="font-mono">
                     {formatPackagePrice(booking.totalAmount)}
                   </TableCell>
-                  <TableCell>
+                  <TableCell data-label="Booking status">
                     <Badge variant="secondary">
                       {formatBookingStatus(booking.bookingStatus)}
                     </Badge>
                       {booking.moderationHeld && <Badge variant="outline" className="ml-1">On hold</Badge>}
                   </TableCell>
-                  <TableCell>
+                  <TableCell data-label="Payment status">
                     <Badge variant="outline">
                       {formatBookingStatus(booking.paymentStatus)}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell data-actions="" className="text-right">
                     {booking.issues?.some(
                       ({ status }) => status === "OPEN"
                     ) && <Badge variant="outline">Open issue</Badge>}

@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { Brand } from "@/components/layout/brand"
 
 export default function AuthLayout({
   children,
@@ -6,15 +6,10 @@ export default function AuthLayout({
   children: React.ReactNode
 }) {
   return (
-    <main className="grid min-h-svh place-items-center bg-background px-5 py-12">
+    <main className="grid min-h-svh grid-cols-[minmax(0,1fr)] place-items-center bg-muted px-4 py-8 sm:py-12">
       <div className="w-full max-w-md">
-        <Link
-          href="/"
-          className="font-serif text-xl font-semibold text-[#056047] dark:text-emerald-300"
-        >
-          CaterPro
-        </Link>
-        <section className="mt-6 rounded-2xl border bg-card p-6 sm:p-9">
+        <Brand />
+        <section className="mt-5 rounded-xl border bg-card p-5 sm:p-8">
           {children}
         </section>
       </div>

@@ -17,7 +17,7 @@ export type PublicPackage = Pick<
   | "categoryId"
   | "pricePerPerson"
   | "minimumGuestCount"
->
+> & Partial<Pick<ManagedPackage, "menuItems">>
 
 export type PublicPackageDetail = PublicPackage &
   Pick<ManagedPackage, "menuItems" | "additionalInformation"> & {
