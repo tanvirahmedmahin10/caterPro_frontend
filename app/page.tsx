@@ -112,31 +112,32 @@ export default function Page() {
           aria-labelledby="benefits-heading"
           className="border-y border-current/10 bg-[var(--wash)] py-14 md:py-20"
         >
-          <div className="frame grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-14">
-            <h2 id="benefits-heading" className="section-title">
-              Why choose CaterPro?
-            </h2>
-            <ul className="grid gap-x-8 sm:grid-cols-2">
-              {benefits.map(({ icon: Icon, title, text }) => (
-                <li
-                  key={title}
-                  className="flex gap-3 border-t border-current/15 py-4"
-                >
-                  <Icon
-                    className="mt-1 shrink-0 text-[var(--accent-ink)]"
-                    size={20}
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h3 className="font-semibold">{title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-[var(--muted-ink)]">
-                      {text}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="frame grid gap-8 lg:gap-10">
+  <h2 id="benefits-heading" className="section-title text-center">
+    Why choose CaterPro?
+  </h2>
+
+  <ul className="grid gap-x-8 sm:grid-cols-2">
+    {benefits.map(({ icon: Icon, title, text }) => (
+      <li
+        key={title}
+        className="flex gap-3 border-t border-current/15 py-4"
+      >
+        <Icon
+          className="mt-1 shrink-0 text-[var(--accent-ink)]"
+          size={20}
+          aria-hidden="true"
+        />
+        <div>
+          <h3 className="font-semibold">{title}</h3>
+          <p className="mt-1 text-sm leading-6 text-[var(--muted-ink)]">
+            {text}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
         </section>
         <section
           id="about"
