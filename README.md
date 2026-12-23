@@ -95,19 +95,6 @@ npm run build
 4. Use **Pause** and **Enable** in the table to change availability. Open **Delete**, cancel once, then confirm deletion and check that the list refreshes.
 5. Sign in as a different manager and confirm their list contains only their packages. A customer or admin visiting `/dashboard/manager/packages` should see the access-denied page. On a phone-sized viewport, use the dashboard drawer and scroll the table to reach its actions.
 
-## Incremental Development and Code Review
-
-- Implement only one small, clearly defined task at a time.
-- Never implement an entire development phase in a single operation.
-- Preserve existing working code.
-- Keep implementations simple, readable, and maintainable.
-- Avoid unnecessary abstractions and overengineering.
-- Explain every newly created or modified file.
-- Explain important functions and their responsibilities.
-- Provide manual testing instructions.
-- Allow me to review and understand the code before proceeding.
-- Do not automatically commit changes before my approval.
-- Never start the next task without my explicit approval.
 
 ## Author
 
