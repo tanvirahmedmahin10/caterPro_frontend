@@ -30,6 +30,7 @@ export type PaymentPage = Page & { payments: Payment[] }
 export type AwaitingPage = Page & {
   totalAwaiting: number
   totalReceived: number
+  successfulTransactions: number
   bookings: (Parties & {
     _id: string
     bookingReference: string

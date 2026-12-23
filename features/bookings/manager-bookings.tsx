@@ -173,6 +173,7 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                 <TableHead scope="col" className="pl-4">
                   Event and package
                 </TableHead>
+                {!isEvents && <TableHead scope="col">Event type</TableHead>}
                 <TableHead scope="col">Customer</TableHead>
                 <TableHead scope="col" className="w-40 whitespace-normal">Date and time (Dhaka)</TableHead>
                 <TableHead scope="col">Location</TableHead>
@@ -202,6 +203,11 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                         {booking.packageSnapshot.name}
                       </p>
                     </TableCell>
+                    {!isEvents && (
+                      <TableCell data-label="Event type" className="max-w-40 wrap-anywhere whitespace-normal">
+                        {booking.eventType}
+                      </TableCell>
+                    )}
                     <TableCell data-label="Customer" className="max-w-44 min-w-28 wrap-anywhere whitespace-normal">
                       <p>
                         {booking.customerName ?? "Customer name unavailable"}

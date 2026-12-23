@@ -201,7 +201,7 @@ function AwaitingPayments({ role }: { role: "MANAGER" | "ADMIN" }) {
         <TableLoadingSkeleton label="Loading bookings awaiting payment…" />
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className={role === "MANAGER" ? "grid gap-3 lg:grid-cols-3" : "grid gap-3 sm:grid-cols-2"}>
             <Card size="sm">
               <CardHeader>
                 <CardTitle>Total revenue received</CardTitle>
@@ -210,6 +210,16 @@ function AwaitingPayments({ role }: { role: "MANAGER" | "ADMIN" }) {
                 {formatPackagePrice(result.totalReceived)}
               </CardContent>
             </Card>
+            {role === "MANAGER" && (
+              <Card size="sm">
+                <CardHeader>
+                  <CardTitle>Successful transactions</CardTitle>
+                </CardHeader>
+                <CardContent className="font-mono text-lg font-semibold">
+                  {result.successfulTransactions}
+                </CardContent>
+              </Card>
+            )}
             <Card size="sm">
               <CardHeader>
                 <CardTitle>Outstanding balance</CardTitle>
