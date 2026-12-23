@@ -59,7 +59,8 @@ export async function DashboardPage({
   }
 
   const href = dashboardPaths[session.role]
-  if (session.role !== role) redirect(href)
+  if (!role) redirect(href)
+  if (session.role !== role) redirect("/unauthorized")
 
   return (
     <div className="min-h-svh bg-background md:grid md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[16rem_minmax(0,1fr)]">
