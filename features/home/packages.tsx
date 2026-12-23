@@ -17,19 +17,14 @@ async function FeaturedPackages() {
   ])
 
   if (!packages) {
-    return (
-      <p className="mt-6 text-sm">
-        Catering packages are temporarily unavailable.
-      </p>
-    )
+    return <p className="mt-6 text-sm">Catering packages are temporarily unavailable.</p>
   }
-  if (!packages.data.length) {
-    return (
-      <p className="mt-6 text-sm">No packages are featured right now. Browse all packages to see what’s available.</p>
-    )
+  if (packages.data.length === 0) {
+    return <p className="mt-6 text-sm">No catering packages are featured right now.</p>
   }
 
   const categoryNames = new Map(categories.map(({ _id, name }) => [_id, name]))
+
   return (
     <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {packages.data.map((item) => (
@@ -61,9 +56,7 @@ export function Packages() {
       </div>
       <Suspense
         fallback={
-          <p role="status" className="mt-6 text-sm">
-            Loading catering packages…
-          </p>
+          <p role="status" className="mt-6 text-sm">Loading catering packages…</p>
         }
       >
         <FeaturedPackages />

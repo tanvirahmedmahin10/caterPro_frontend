@@ -22,7 +22,9 @@ import { Button } from "@/components/ui/button";
 
 ## Role dashboards
 
-For local development, open both services on `localhost`, with the backend URL set by `NEXT_PUBLIC_API_URL` and the frontend origin listed as the backend's `CLIENT_ORIGIN`. The frontend server must receive the Better Auth session cookie. Deploy both services behind the same public hostname or configure Better Auth session sharing for the deployment's trusted subdomains.
+For local development, open both services on `localhost`, with the backend URL set by `NEXT_PUBLIC_API_URL` and the frontend origin listed as the backend's `CLIENT_ORIGIN`.
+
+When deploying separate frontend and backend projects, set `BACKEND_ORIGIN` on the frontend project to the backend's HTTPS deployment origin. Set `NEXT_PUBLIC_API_URL` to the frontend's public HTTPS origin. Next.js proxies `/api/*` to `BACKEND_ORIGIN`, so the frontend receives the Better Auth session cookie. On the backend, set `BETTER_AUTH_URL` and `CLIENT_ORIGIN` to the same public frontend origin. Use that origin for the registered Google callback and SSLCommerz IPN URL as well.
 
 1. In a private browser window, open `/dashboard/admin`. Confirm it redirects to `/login`.
 2. Register a customer, then log out and sign in. Confirm login ends at `/dashboard/customer` and the welcome shows the signed-in name. Refresh and confirm the session persists.
