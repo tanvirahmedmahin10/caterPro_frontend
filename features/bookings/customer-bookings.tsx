@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { TableLoadingSkeleton } from "@/components/ui/skeleton"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
@@ -74,12 +75,7 @@ export function CustomerBookings() {
           </Button>
         </div>
       ) : bookings === null ? (
-        <p
-          role="status"
-          className="border-t py-5 text-sm text-muted-foreground"
-        >
-          Loading bookings…
-        </p>
+        <TableLoadingSkeleton label="Loading bookings…" />
       ) : !bookings.length ? (
         <div className="space-y-3 border-t py-5">
           <p className="text-sm text-muted-foreground">

@@ -4,6 +4,7 @@ import Image from "next/image"
 import { useEffect, useState } from "react"
 import { ImageOff, Plus } from "lucide-react"
 import toast from "react-hot-toast"
+import { TableLoadingSkeleton } from "@/components/ui/skeleton"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -158,12 +159,7 @@ export function CategoryManagement() {
           </Button>
         </div>
       ) : !result ? (
-        <p
-          role="status"
-          className="border-t py-5 text-sm text-muted-foreground"
-        >
-          Loading categories…
-        </p>
+        <TableLoadingSkeleton label="Loading categories…" />
       ) : result.categories.length === 0 ? (
         <p className="border-t py-5 text-sm text-muted-foreground">
           No categories yet.

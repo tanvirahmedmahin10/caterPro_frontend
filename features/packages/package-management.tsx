@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react"
 import { Plus } from "lucide-react"
 import toast from "react-hot-toast"
 import { categoryApi } from "@/features/categories/category-api"
+import { TableLoadingSkeleton } from "@/components/ui/skeleton"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -281,12 +282,7 @@ export function PackageManagement({
           </Button>
         </div>
       ) : packages === null ? (
-        <p
-          role="status"
-          className="border-t py-5 text-sm text-muted-foreground"
-        >
-          Loading packages…
-        </p>
+        <TableLoadingSkeleton label="Loading packages…" />
       ) : packages.length === 0 ? (
         <p className="border-t py-5 text-sm text-muted-foreground">
           {isAdmin

@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react"
 import { Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { LoadingSkeleton, Skeleton } from "@/components/ui/skeleton"
 import {
   Dialog,
   DialogContent,
@@ -199,9 +200,9 @@ export function PackageFormDialog({
                   </Button>
                 </div>
               ) : categories === null ? (
-                <p role="status" className="text-muted-foreground">
-                  Loading categories…
-                </p>
+                <LoadingSkeleton label="Loading categories…">
+                  <Skeleton className="h-3 w-28" />
+                </LoadingSkeleton>
               ) : categories.length === 0 && !item ? (
                 <p className="text-muted-foreground">
                   An active catering category is required.

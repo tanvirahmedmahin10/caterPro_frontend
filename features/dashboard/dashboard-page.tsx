@@ -4,6 +4,7 @@ import { Suspense } from "react"
 import { AccountMenu } from "@/components/layout/account-menu"
 import { Brand } from "@/components/layout/brand"
 import { buttonVariants } from "@/components/ui/button"
+import { LoadingSkeleton, Skeleton } from "@/components/ui/skeleton"
 import {
   dashboardPaths,
   verifyDashboardSession,
@@ -88,9 +89,14 @@ export async function DashboardPage({
               </h1>
               <Suspense
                 fallback={
-                  <p role="status" className="text-sm text-muted-foreground">
-                    Loading dashboard analytics…
-                  </p>
+                  <LoadingSkeleton label="Loading dashboard analytics…">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {[0, 1, 2, 3, 4, 5].map((metric) => (
+                        <Skeleton key={metric} className="h-24 rounded-xl" />
+                      ))}
+                    </div>
+                    <Skeleton className="mt-6 h-56 rounded-xl" />
+                  </LoadingSkeleton>
                 }
               >
                 <AnalyticsOverview

@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { LoadingSkeleton, Skeleton } from "@/components/ui/skeleton"
 import {
   Dialog,
   DialogContent,
@@ -82,9 +83,11 @@ export function PackageDetailsDialog({
             </Button>
           </div>
         ) : !details ? (
-          <p role="status" className="text-muted-foreground">
-            Loading package details…
-          </p>
+          <LoadingSkeleton label="Loading package details…">
+            <Skeleton className="aspect-video rounded-lg" />
+            <Skeleton className="mt-4 h-5 w-2/3" />
+            <Skeleton className="mt-3 h-4 w-full" />
+          </LoadingSkeleton>
         ) : (
           <>
             <Image

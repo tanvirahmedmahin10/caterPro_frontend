@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { ArrowRight } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
+import { PackageGridSkeleton } from "@/features/packages/package-grid-skeleton"
 import {
   listPublicCategories,
   listPublicPackages,
@@ -55,11 +56,7 @@ export function Packages() {
           View all packages <ArrowRight size={18} />
         </Link>
       </div>
-      <Suspense
-        fallback={
-          <p role="status" className="mt-6 text-sm">Loading catering packages…</p>
-        }
-      >
+      <Suspense fallback={<PackageGridSkeleton className="mt-6" />}>
         <FeaturedPackages />
       </Suspense>
     </section>

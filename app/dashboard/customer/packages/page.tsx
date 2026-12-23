@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import { DashboardPage } from "@/features/dashboard/dashboard-page"
+import { PackageGridSkeleton } from "@/features/packages/package-grid-skeleton"
 import {
   PackageCatalog,
   type CatalogSearchParams,
@@ -14,7 +15,7 @@ export default function CustomerPackagesPage({
 }) {
   return (
     <DashboardPage role="CUSTOMER">
-      <Suspense fallback={<p role="status">Loading catering packages…</p>}>
+      <Suspense fallback={<PackageGridSkeleton />}>
         <PackageCatalog
           basePath="/dashboard/customer/packages"
           searchParams={searchParams}

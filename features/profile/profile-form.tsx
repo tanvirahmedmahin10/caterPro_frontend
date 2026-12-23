@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
 import toast from "react-hot-toast"
 import { Button } from "@/components/ui/button"
+import { LoadingSkeleton, Skeleton } from "@/components/ui/skeleton"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { profileApi, type Profile, type ProfileChanges } from "./profile-api"
@@ -134,12 +135,14 @@ export function ProfileForm({ role }: { role: "CUSTOMER" | "MANAGER" }) {
           </Button>
         </div>
       ) : !profile ? (
-        <p
-          role="status"
-          className="border-t py-5 text-sm text-muted-foreground"
-        >
-          Loading profile…
-        </p>
+        <LoadingSkeleton label="Loading profile…" className="border-t pt-6">
+          <div className="max-w-xl space-y-5">
+            <Skeleton className="size-16 rounded-full" />
+            <Skeleton className="h-10" />
+            <Skeleton className="h-10" />
+            <Skeleton className="h-10 w-28" />
+          </div>
+        </LoadingSkeleton>
       ) : (
         <form key={version} onSubmit={save} className="space-y-6 border-t pt-6">
           <fieldset

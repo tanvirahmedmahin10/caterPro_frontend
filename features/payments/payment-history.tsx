@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { LoaderCircle } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -13,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { LoadingSkeleton, Skeleton, TableLoadingSkeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,
@@ -34,21 +34,6 @@ import {
   type Payment,
   type PaymentPage,
 } from "./payment-api"
-
-function LoadingPayments() {
-  return (
-    <p
-      role="status"
-      className="flex items-center gap-2 text-sm text-muted-foreground"
-    >
-      <LoaderCircle
-        aria-hidden="true"
-        className="size-4 motion-safe:animate-spin"
-      />
-      Loading payments…
-    </p>
-  )
-}
 
 function PaymentPagination({
   page,
@@ -153,7 +138,13 @@ function PaymentDetails({
             ))}
           </dl>
         ) : (
-          <LoadingPayments />
+          <LoadingSkeleton label="Loading payment details…">
+            <div className="grid grid-cols-2 gap-4">
+              {[0, 1, 2, 3].map((field) => (
+                <Skeleton key={field} className="h-10" />
+              ))}
+            </div>
+          </LoadingSkeleton>
         )}
       </DialogContent>
     </Dialog>
@@ -201,7 +192,7 @@ function AwaitingPayments({ role }: { role: "MANAGER" | "ADMIN" }) {
           </Button>
         </div>
       ) : !result ? (
-        <LoadingPayments />
+        <TableLoadingSkeleton label="Loading bookings awaiting payment…" />
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -357,7 +348,7 @@ export function PaymentHistory({ role }: { role: DashboardRole }) {
           </Button>
         </div>
       ) : !result ? (
-        <LoadingPayments />
+        <TableLoadingSkeleton label="Loading payments…" />
       ) : (
         <>
           {result.payments.length ? (

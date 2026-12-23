@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState, type FormEvent } from "react"
+import { TableLoadingSkeleton } from "@/components/ui/skeleton"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -190,12 +191,7 @@ export function AdminBookings({ managerId }: { managerId?: string }) {
           </Button>
         </div>
       ) : !rows ? (
-        <p
-          role="status"
-          className="border-t py-5 text-sm text-muted-foreground"
-        >
-          Loading bookings…
-        </p>
+        <TableLoadingSkeleton label="Loading bookings…" />
       ) : !rows.length ? (
         <p className="border-t py-5 text-sm text-muted-foreground">
           {query

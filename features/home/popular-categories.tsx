@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Suspense } from "react"
 import { Card, CardContent } from "@/components/ui/card"
+import { LoadingSkeleton, Skeleton } from "@/components/ui/skeleton"
 import { listPublicCategoryCards } from "@/features/packages/public-package-api"
 
 async function CategoryCards() {
@@ -59,9 +60,16 @@ export function PopularCategories() {
       </h2>
       <Suspense
         fallback={
-          <p role="status" className="mt-4 text-sm text-[var(--muted-ink)]">
-            Loading catering categories…
-          </p>
+          <LoadingSkeleton label="Loading catering categories…" className="mt-6">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+              {[0, 1, 2, 3, 4].map((category) => (
+                <div key={category} className="overflow-hidden rounded-xl border">
+                  <Skeleton className="aspect-[3/2] rounded-none" />
+                  <Skeleton className="m-3 h-4 w-2/3" />
+                </div>
+              ))}
+            </div>
+          </LoadingSkeleton>
         }
       >
         <CategoryCards />

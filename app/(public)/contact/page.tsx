@@ -17,18 +17,12 @@ export default function ContactPage() {
           Get in touch about bookings or listing your catering business in
           Dhaka.
         </p>
-        {contactEmail ? (
-          <a
-            href={`mailto:${contactEmail}`}
-            className="font-medium wrap-anywhere text-[var(--accent-ink)] underline underline-offset-4"
-          >
-            {contactEmail}
-          </a>
-        ) : (
-          <p className="text-sm text-[var(--muted-ink)]">
-            Send Your Email inquiries to tanvirahmedmahin@gmail.com .
-          </p>
-        )}
+        <a
+          href={`mailto:${contactEmail}`}
+          className="font-medium wrap-anywhere text-[var(--accent-ink)] underline underline-offset-4"
+        >
+          {contactEmail}
+        </a>
       </div>
       <section
         id="partners"
@@ -42,14 +36,12 @@ export default function ContactPage() {
           To list your services, share your business name, service area, and the
           kinds of events you cater.
         </p>
-        {contactEmail && (
-          <a
-            href={`mailto:${contactEmail}?subject=Catering%20partnership`}
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Email about partnerships
-          </a>
-        )}
+        <a
+          href={`mailto:${contactEmail}?subject=Catering%20partnership`}
+          className={buttonVariants({ variant: "outline" })}
+        >
+          Email about partnerships
+        </a>
       </section>
       <Link href="/packages" className={buttonVariants({ variant: "outline" })}>
         Browse packages

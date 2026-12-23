@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { bookingApi, type CustomerBooking } from "./booking-api"
+import { LoadingSkeleton, Skeleton } from "@/components/ui/skeleton"
 import { BookingDetails } from "./booking-details-dialog"
 import { useCustomerBookingActions } from "./customer-booking-actions"
 
@@ -92,9 +93,12 @@ export function CustomerBookingDetail({ id }: { id: string }) {
           <BookingDetails booking={booking} />
         </>
       ) : validId && !error ? (
-        <p role="status" className="text-sm text-muted-foreground">
-          Loading booking details…
-        </p>
+        <LoadingSkeleton label="Loading booking details…">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Skeleton className="h-40 rounded-xl" />
+            <Skeleton className="h-40 rounded-xl" />
+          </div>
+        </LoadingSkeleton>
       ) : null}
       {dialogs}
     </section>

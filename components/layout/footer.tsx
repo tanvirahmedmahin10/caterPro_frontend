@@ -25,11 +25,9 @@ export function Footer() {
           </div>
           <div className="grid content-start gap-3">
             <h3 className="mb-2 font-semibold">Get in touch</h3>
-            {contactEmail && (
-              <a className="wrap-anywhere" href={`mailto:${contactEmail}`}>
-                {contactEmail}
-              </a>
-            )}
+            <a className="wrap-anywhere" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
             <Link href="/#guide">How it works</Link>
             <Link href="/contact#partners">Partner with us</Link>
           </div>

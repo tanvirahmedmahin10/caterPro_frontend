@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import toast from "react-hot-toast"
+import { TableLoadingSkeleton } from "@/components/ui/skeleton"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -155,12 +156,7 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
           </Button>
         </div>
       ) : !rows ? (
-        <p
-          role="status"
-          className="border-t py-5 text-sm text-muted-foreground"
-        >
-          {isEvents ? "Loading events…" : "Loading bookings…"}
-        </p>
+        <TableLoadingSkeleton label={isEvents ? "Loading events…" : "Loading bookings…"} />
       ) : !rows.length ? (
         <p className="border-t py-5 text-sm text-muted-foreground">
           {isEvents

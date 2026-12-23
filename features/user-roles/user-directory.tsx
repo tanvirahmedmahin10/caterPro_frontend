@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react"
 import toast from "react-hot-toast"
 import { Button } from "@/components/ui/button"
+import { TableLoadingSkeleton } from "@/components/ui/skeleton"
 import { Input } from "@/components/ui/input"
 import { CreateManagerDialog } from "./create-manager-dialog"
 import { requestUsers, type DirectoryUser, type UserPage } from "./user-api"
@@ -114,9 +115,7 @@ export function UserDirectory({ role }: { role: "MANAGER" | "CUSTOMER" }) {
           </Button>
         </div>
       ) : !result ? (
-        <p role="status" className="text-sm text-muted-foreground">
-          Loading {title.toLowerCase()}…
-        </p>
+        <TableLoadingSkeleton label={`Loading ${title.toLowerCase()}…`} />
       ) : (
         <>
           {result.users.length === 0 ? (
