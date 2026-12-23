@@ -1,30 +1,70 @@
-# Next.js template
+# CaterPro Frontend
 
-This is a Next.js template with shadcn/ui.
+CaterPro is a catering service management platform. Customers compare fixed-price menus, book catering for an event, track its progress, and pay the full amount after the service is complete. Catering managers run their packages and events from dedicated dashboards, and administrators oversee the platform.
 
-## Adding components
+- [Live website](https://cater-pro-frontend.vercel.app/)
+- [Live API](https://cater-pro-backend.vercel.app/)
+- [Backend repository](https://github.com/tanvirahmedmahin10/caterPro_Backend)
 
-To add components to your app, run the following command:
+## Key features
+
+- **Package discovery** with featured packages, category cards, full menus, caterer profiles, and server-side search, filters, sorting, and pagination.
+- **Customer dashboard** for booking requests, pending cancellations, event progress, SSLCommerz checkout, payment history, reviews, and profile settings.
+- **Manager dashboard** for building packages and menus, accepting or declining requests, updating event progress, and tracking revenue and outstanding payments.
+- **Admin dashboard** for managing customers, managers, categories, and packages, handling booking issues, and reviewing transactions and platform analytics.
+- **CaterPro Assistant** for package suggestions based on event type, guest count, budget, and food preferences, plus answers about booking and payment.
+- **Authentication** with Better Auth email and password sign-in, Google sign-in, and role-based access.
+- **Responsive interface** with light and dark themes, loading skeletons, and Motion animations that honor reduced-motion preferences.
+
+## Technologies and npm packages
+
+| Area | Packages |
+| --- | --- |
+| Application | `next`, `react`, `react-dom`, `typescript` |
+| Styling and components | `tailwindcss`, `@tailwindcss/postcss`, `shadcn`, `@base-ui/react`, `class-variance-authority`, `cn`, `next-themes` |
+| Icons and motion | `lucide-react`, `react-icons`, `motion`, `tw-animate-css` |
+| Authentication and feedback | `better-auth`, `react-hot-toast` |
+| Charts and assistant messages | `recharts`, `react-markdown`, `remark-gfm` |
+| Development tools | `eslint`, `eslint-config-next`, `prettier`, `prettier-plugin-tailwindcss`, `@types/node`, `@types/react`, `@types/react-dom` |
+
+## Local setup
+
+Use Node.js 24 and npm. Start the [CaterPro backend](https://github.com/tanvirahmedmahin10/caterPro_Backend) on port 8000 before running the frontend.
 
 ```bash
-npx shadcn@latest add button
+git clone https://github.com/tanvirahmedmahin10/caterPro_frontend.git
+cd caterPro_frontend
+npm ci
+cp .env.example .env.local
 ```
 
-This will place the ui components in the `components` directory.
+Open `.env.local` and configure the frontend environment.
 
-## Using components
+| Variable | Local setup |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8000` |
+| `BACKEND_ORIGIN` | Leave empty when connecting directly to the local API. |
+| `CATERPRO_CONTACT_EMAIL` | Optional public email for the footer and Contact page. |
 
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```bash
+npm run dev
 ```
 
-## Role dashboards
+Open [http://localhost:3000](http://localhost:3000). Use `localhost` for both services so the authentication cookie works across their ports.
 
-For local development, open both services on `localhost`, with the backend URL set by `NEXT_PUBLIC_API_URL` and the frontend origin listed as the backend's `CLIENT_ORIGIN`.
+## Deployment
 
 When deploying separate frontend and backend projects, set `BACKEND_ORIGIN` on the frontend project to the backend's HTTPS deployment origin. Set `NEXT_PUBLIC_API_URL` to the frontend's public HTTPS origin. Next.js proxies `/api/*` to `BACKEND_ORIGIN`, so the frontend receives the Better Auth session cookie. On the backend, set `BETTER_AUTH_URL` and `CLIENT_ORIGIN` to the same public frontend origin. Use that origin for the registered Google callback and SSLCommerz IPN URL as well.
+
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Verify role dashboards
 
 1. In a private browser window, open `/dashboard/admin`. Confirm it redirects to `/login`.
 2. Register a customer, then log out and sign in. Confirm login ends at `/dashboard/customer` and the welcome shows the signed-in name. Refresh and confirm the session persists.
@@ -68,3 +108,7 @@ When deploying separate frontend and backend projects, set `BACKEND_ORIGIN` on t
 - Allow me to review and understand the code before proceeding.
 - Do not automatically commit changes before my approval.
 - Never start the next task without my explicit approval.
+
+## Author
+
+[Tanvir Ahmed Mahin](https://github.com/tanvirahmedmahin10)
