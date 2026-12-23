@@ -103,7 +103,7 @@ export function AccountMenu({
                 <LayoutDashboard className="size-4" aria-hidden="true" />{" "}
                 Dashboard
               </Menu.LinkItem>
-              {(role === "CUSTOMER" || role === "MANAGER") && (
+              {role && (
                 <Menu.LinkItem
                   render={<Link href={`${dashboard}/profile`} />}
                   className={menuItem}

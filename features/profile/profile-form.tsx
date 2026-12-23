@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { LoadingSkeleton, Skeleton } from "@/components/ui/skeleton"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import type { DashboardRole } from "@/lib/dashboard-auth"
 import { profileApi, type Profile, type ProfileChanges } from "./profile-api"
 
 const validPhone = (phone: string) =>
@@ -23,7 +24,7 @@ function validImageUrl(value: string) {
   }
 }
 
-export function ProfileForm({ role }: { role: "CUSTOMER" | "MANAGER" }) {
+export function ProfileForm({ role }: { role: DashboardRole }) {
   const router = useRouter()
   const isManager = role === "MANAGER"
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -152,6 +153,11 @@ export function ProfileForm({ role }: { role: "CUSTOMER" | "MANAGER" }) {
             <legend className="mb-4 text-lg font-semibold">
               Personal information
             </legend>
+            {role === "ADMIN" && (
+              <p className="text-sm text-muted-foreground sm:col-span-2">
+                Account role: Admin
+              </p>
+            )}
             <label className="grid min-w-0 gap-2 text-sm font-medium">
               Name
               <Input

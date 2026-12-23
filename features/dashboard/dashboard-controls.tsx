@@ -94,11 +94,9 @@ export function DashboardNav({
       label: role === "ADMIN" ? "Transactions" : "Payments",
       Icon: CreditCard,
     },
-    { href: `${href}/chat`, label: "Assistant", Icon: MessageCircle }
+    { href: `${href}/chat`, label: "Assistant", Icon: MessageCircle },
+    { href: `${href}/profile`, label: "Profile", Icon: UserRound }
   )
-  if (role === "MANAGER" || role === "CUSTOMER") {
-    links.push({ href: `${href}/profile`, label: "Profile", Icon: UserRound })
-  }
   return (
     <nav aria-label="Dashboard" className="space-y-1">
       {links.map(({ href, label, Icon }) => (
