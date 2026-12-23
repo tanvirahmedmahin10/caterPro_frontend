@@ -143,7 +143,7 @@ export async function PackageCatalog({
             {narrowed && <> · {results.meta.total} matching your filters</>}
           </p>
           {results.data.length ? (
-            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-x-6 gap-y-10 max-lg:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3">
               {results.data.map((item) => (
                 <PublicPackageCard
                   key={item._id}
