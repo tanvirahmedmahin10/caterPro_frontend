@@ -188,7 +188,7 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
             <TableBody>
               {rows.map((booking) => {
                 const tooEarly = isEvents &&
-                  ["PREPARATION", "IN_PROGRESS"].includes(booking.bookingStatus) &&
+                  booking.bookingStatus === "IN_PROGRESS" &&
                   !hasStarted(booking.eventDate)
                 const actions = isEvents
                   ? (eventActions[booking.bookingStatus] ?? [])
