@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import toast from "react-hot-toast"
-import { useEventTime } from "./use-event-time"
 import { TableLoadingSkeleton } from "@/components/ui/skeleton"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -50,7 +49,6 @@ type ActiveDialog =
   | { kind: "status"; booking: ManagerBooking; action: StatusAction }
 
 export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
-  const hasStarted = useEventTime()
   const isEvents = mode === "events"
   const heading = isEvents ? "Events" : "Bookings"
   const [bookings, setBookings] = useState<ManagerBooking[] | null>(null)
@@ -187,9 +185,6 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
             </TableHeader>
             <TableBody>
               {rows.map((booking) => {
-                const tooEarly = isEvents &&
-                  booking.bookingStatus === "IN_PROGRESS" &&
-                  !hasStarted(booking.eventDate)
                 const actions = isEvents
                   ? (eventActions[booking.bookingStatus] ?? [])
                   : booking.bookingStatus === "PENDING"
@@ -247,8 +242,6 @@ export function ManagerBookings({ mode }: { mode: "bookings" | "events" }) {
                         {!booking.moderationHeld && actions.map((action) => (
                           <Button
                             key={action.status}
-                            disabled={tooEarly}
-                            title={tooEarly ? "Available at the scheduled event time" : undefined}
                             variant={
                               action.status === "REJECTED" ? "ghost" : "outline"
                             }

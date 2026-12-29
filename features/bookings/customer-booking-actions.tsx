@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react"
 import toast from "react-hot-toast"
-import { useEventTime } from "./use-event-time"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -27,7 +26,6 @@ export function useCustomerBookingActions(
   const [cancelling, setCancelling] = useState(false)
   const cancellationPending = useRef(false)
   const [payingId, setPayingId] = useState<string | null>(null)
-  const hasStarted = useEventTime()
   const paymentPending = useRef(false)
 
   async function pay(bookingId: string) {
@@ -93,8 +91,7 @@ export function useCustomerBookingActions(
           (booking.paymentStatus === "PENDING" ||
             booking.paymentStatus === "FAILED") && (
             <Button
-              disabled={payingId !== null || !hasStarted(booking.eventDate)}
-              title={!hasStarted(booking.eventDate) ? "Payment opens after the event" : undefined}
+              disabled={payingId !== null}
               aria-label={`Pay for booking ${booking.bookingId}`}
               onClick={() => void pay(booking._id)}
             >
